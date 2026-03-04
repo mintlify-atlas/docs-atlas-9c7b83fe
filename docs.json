@@ -73,8 +73,10 @@
               "api-reference/posts/create",
               "api-reference/posts/list",
               "api-reference/posts/get",
+              "api-reference/posts/get-by-slug",
               "api-reference/posts/update",
               "api-reference/posts/delete",
+              "api-reference/posts/delete-all",
               "api-reference/posts/public"
             ]
           },
@@ -82,6 +84,8 @@
             "group": "Settings",
             "pages": [
               "api-reference/settings/get",
+              "api-reference/settings/get-by-subdomain",
+              "api-reference/settings/get-by-domain",
               "api-reference/settings/update",
               "api-reference/settings/initialize"
             ]

@@ -1,0 +1,139 @@
+---
+title: 'Get Post by Slug'
+api: 'GET /api/posts/slug/:slug'
+description: 'Retrieve a post by its URL slug'
+---
+
+## Authentication
+
+Optional authentication. Public can view published posts; authenticated users can view their own unpublished posts.
+
+## Path Parameters
+
+<ParamField path="slug" type="string" required>
+  The URL-friendly slug of the post
+</ParamField>
+
+## Query Parameters
+
+<ParamField query="userId" type="string">
+  Optional user ID to scope the slug lookup. Useful when multiple users might have the same slug.
+</ParamField>
+
+## Response
+
+<ResponseField name="id" type="string">
+  Unique identifier for the post
+</ResponseField>
+
+<ResponseField name="userId" type="string">
+  ID of the user who created the post
+</ResponseField>
+
+<ResponseField name="title" type="string">
+  Post title
+</ResponseField>
+
+<ResponseField name="slug" type="string">
+  URL-friendly slug
+</ResponseField>
+
+<ResponseField name="content" type="string">
+  Post content (HTML)
+</ResponseField>
+
+<ResponseField name="excerpt" type="string">
+  Brief summary of the post
+</ResponseField>
+
+<ResponseField name="coverImage" type="string">
+  URL of the cover image
+</ResponseField>
+
+<ResponseField name="published" type="boolean">
+  Whether the post is published
+</ResponseField>
+
+<ResponseField name="publishedAt" type="string">
+  ISO 8601 timestamp of when the post was published (null if unpublished)
+</ResponseField>
+
+<ResponseField name="views" type="number">
+  Number of views
+</ResponseField>
+
+<ResponseField name="shares" type="number">
+  Number of shares
+</ResponseField>
+
+<ResponseField name="createdAt" type="string">
+  ISO 8601 timestamp of post creation
+</ResponseField>
+
+<ResponseField name="updatedAt" type="string">
+  ISO 8601 timestamp of last update
+</ResponseField>
+
+## Example
+
+```bash cURL
+curl -X GET https://api.dyeink.com/api/posts/slug/my-first-post
+```
+
+```javascript JavaScript
+const response = await fetch('https://api.dyeink.com/api/posts/slug/my-first-post');
+const post = await response.json();
+```
+
+## Response Example
+
+```json
+{
+  "id": "65abc123def456789",
+  "userId": "auth0|123456789",
+  "title": "My First Post",
+  "slug": "my-first-post",
+  "content": "<p>This is my first blog post!</p>",
+  "excerpt": "An introduction to my blog",
+  "coverImage": "https://r2.dev/images/cover.jpg",
+  "published": true,
+  "publishedAt": "2024-01-15T10:30:00Z",
+  "views": 42,
+  "shares": 5,
+  "createdAt": "2024-01-15T10:00:00Z",
+  "updatedAt": "2024-01-15T10:30:00Z"
+}
+```
+
+## Error Responses
+
+<ResponseField name="404" type="object">
+  Post not found
+  ```json
+  {
+    "error": "Post not found"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="403" type="object">
+  Access denied to unpublished post
+  ```json
+  {
+    "error": "Access denied"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="500" type="object">
+  Server error
+  ```json
+  {
+    "error": "Failed to get post"
+  }
+  ```
+</ResponseField>
+
+<Note>
+This endpoint is useful for fetching posts by their human-readable URL slug. If you need to query by database ID, use the [Get Post by ID](/api-reference/posts/get) endpoint instead.
+</Note>

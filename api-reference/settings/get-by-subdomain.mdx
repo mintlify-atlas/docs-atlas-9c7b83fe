@@ -1,0 +1,144 @@
+---
+title: 'Get Settings by Subdomain'
+api: 'GET /api/settings/subdomain/:subdomain'
+description: 'Retrieve public blog settings by subdomain'
+---
+
+## Authentication
+
+No authentication required. This is a public endpoint.
+
+## Path Parameters
+
+<ParamField path="subdomain" type="string" required>
+  The subdomain to look up (e.g., "myblog" from myblog.dyeink.com)
+</ParamField>
+
+## Response
+
+<ResponseField name="id" type="string">
+  Unique identifier for the settings
+</ResponseField>
+
+<ResponseField name="userId" type="string">
+  ID of the blog owner
+</ResponseField>
+
+<ResponseField name="siteName" type="string">
+  Name of the blog
+</ResponseField>
+
+<ResponseField name="siteDescription" type="string">
+  Description of the blog
+</ResponseField>
+
+<ResponseField name="customDomain" type="string">
+  Custom domain if configured (null otherwise)
+</ResponseField>
+
+<ResponseField name="subdomain" type="string">
+  The blog's subdomain
+</ResponseField>
+
+<ResponseField name="twitterLink" type="string">
+  Twitter profile URL (null if not set)
+</ResponseField>
+
+<ResponseField name="linkedinLink" type="string">
+  LinkedIn profile URL (null if not set)
+</ResponseField>
+
+<ResponseField name="githubLink" type="string">
+  GitHub profile URL (null if not set)
+</ResponseField>
+
+<ResponseField name="websiteLink" type="string">
+  Personal website URL (null if not set)
+</ResponseField>
+
+<ResponseField name="dribbbleLink" type="string">
+  Dribbble profile URL (null if not set)
+</ResponseField>
+
+<ResponseField name="huggingfaceLink" type="string">
+  Hugging Face profile URL (null if not set)
+</ResponseField>
+
+<ResponseField name="leetcodeLink" type="string">
+  LeetCode profile URL (null if not set)
+</ResponseField>
+
+<ResponseField name="newsletterEmail" type="string">
+  Newsletter contact email (null if not set)
+</ResponseField>
+
+<ResponseField name="domainStatus" type="string">
+  Custom domain verification status: "pending", "verified", "active", "failed", or null
+</ResponseField>
+
+<ResponseField name="createdAt" type="string">
+  ISO 8601 timestamp of settings creation
+</ResponseField>
+
+<ResponseField name="updatedAt" type="string">
+  ISO 8601 timestamp of last update
+</ResponseField>
+
+## Example
+
+```bash cURL
+curl -X GET https://api.dyeink.com/api/settings/subdomain/myblog
+```
+
+```javascript JavaScript
+const response = await fetch('https://api.dyeink.com/api/settings/subdomain/myblog');
+const settings = await response.json();
+```
+
+## Response Example
+
+```json
+{
+  "id": "65abc123def456789",
+  "userId": "auth0|123456789",
+  "siteName": "My Awesome Blog",
+  "siteDescription": "Thoughts on technology and design",
+  "customDomain": null,
+  "subdomain": "myblog",
+  "twitterLink": "https://twitter.com/username",
+  "linkedinLink": "https://linkedin.com/in/username",
+  "githubLink": "https://github.com/username",
+  "websiteLink": null,
+  "dribbbleLink": null,
+  "huggingfaceLink": null,
+  "leetcodeLink": null,
+  "newsletterEmail": "newsletter@myblog.com",
+  "domainStatus": null,
+  "createdAt": "2024-01-01T00:00:00Z",
+  "updatedAt": "2024-01-15T10:30:00Z"
+}
+```
+
+## Error Responses
+
+<ResponseField name="404" type="object">
+  Blog not found
+  ```json
+  {
+    "error": "Blog not found"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="500" type="object">
+  Server error
+  ```json
+  {
+    "error": "Failed to get settings"
+  }
+  ```
+</ResponseField>
+
+<Info>
+This endpoint is useful for resolving subdomain-based blogs to their settings and metadata. It's commonly used for rendering the public blog view.
+</Info>
