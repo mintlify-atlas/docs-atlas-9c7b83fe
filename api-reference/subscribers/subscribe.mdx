@@ -1,0 +1,111 @@
+---
+title: 'Subscribe to Blog'
+api: 'POST /api/subscribers/subscribe'
+description: 'Subscribe an email address to a blog (public endpoint)'
+---
+
+## Authentication
+
+This is a public endpoint and does not require authentication.
+
+## Request Body
+
+<ParamField body="email" type="string" required>
+  Email address to subscribe. Must be a valid email format.
+</ParamField>
+
+<ParamField body="blogId" type="string">
+  The unique identifier of the blog to subscribe to
+</ParamField>
+
+<ParamField body="subdomain" type="string">
+  The subdomain of the blog to subscribe to (e.g., "myblog")
+</ParamField>
+
+<ParamField body="customDomain" type="string">
+  The custom domain of the blog to subscribe to (e.g., "blog.example.com")
+</ParamField>
+
+<Note>
+  You must provide at least one of: `blogId`, `subdomain`, or `customDomain` to identify the blog.
+</Note>
+
+## Response
+
+<ResponseField name="ok" type="boolean" required>
+  Indicates whether the subscription was successful
+</ResponseField>
+
+<ResponseField name="message" type="string" required>
+  Human-readable message describing the result. Possible values:
+  - "Subscribed successfully" - New subscription created
+  - "Subscription reactivated" - Previously unsubscribed email was reactivated
+  - "Already subscribed" - Email is already an active subscriber
+</ResponseField>
+
+## Example Request
+
+```bash cURL
+curl -X POST https://api.dyeink.com/api/subscribers/subscribe \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "[email protected]",
+    "subdomain": "myblog"
+  }'
+```
+
+## Example Response
+
+```json
+{
+  "ok": true,
+  "message": "Subscribed successfully"
+}
+```
+
+## Error Responses
+
+<ResponseField name="400 Bad Request">
+  Missing or invalid email address
+  
+  ```json
+  {
+    "error": "Email is required"
+  }
+  ```
+  
+  or
+  
+  ```json
+  {
+    "error": "Invalid email format"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="404 Not Found">
+  Blog with the specified identifier does not exist
+  
+  ```json
+  {
+    "error": "Blog not found"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="500 Internal Server Error">
+  Failed to process the subscription
+  
+  ```json
+  {
+    "error": "Failed to subscribe"
+  }
+  ```
+</ResponseField>
+
+## Notes
+
+- Email addresses are automatically converted to lowercase for consistency
+- If a subscriber previously unsubscribed, this endpoint will reactivate their subscription
+- New subscriptions start with `verified: false` status
+- The endpoint prevents duplicate active subscriptions to the same blog

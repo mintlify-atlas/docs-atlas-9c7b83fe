@@ -1,0 +1,96 @@
+---
+title: 'Verify Domain'
+api: 'GET /api/domains/verify'
+description: 'Check the verification status of a domain'
+---
+
+Checks the verification status of a domain with Vercel. Returns the current verification status and any DNS records that need to be configured.
+
+## Query Parameters
+
+<ParamField query="domain" type="string" required>
+  The domain to verify (e.g., "blog.example.com")
+</ParamField>
+
+## Response
+
+<ResponseField name="verified" type="boolean">
+  Whether the domain is verified
+</ResponseField>
+
+<ResponseField name="status" type="string" optional>
+  Status of the domain when verified ("active")
+</ResponseField>
+
+<ResponseField name="verification" type="object[]" optional>
+  Array of DNS records needed for verification (only present when not verified)
+  
+  <Expandable title="verification properties">
+    <ResponseField name="type" type="string">
+      Type of DNS record (e.g., `TXT`, `A`, `CNAME`)
+    </ResponseField>
+    
+    <ResponseField name="domain" type="string">
+      Domain or subdomain where the record should be added
+    </ResponseField>
+    
+    <ResponseField name="value" type="string">
+      Value for the DNS record
+    </ResponseField>
+    
+    <ResponseField name="reason" type="string">
+      Explanation of why this record is needed
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl -X GET "https://api.dyeink.com/api/domains/verify?domain=blog.example.com"
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json Verified
+{
+  "verified": true,
+  "status": "active"
+}
+```
+
+```json Not Verified
+{
+  "verified": false,
+  "verification": [
+    {
+      "type": "TXT",
+      "domain": "_vercel.blog.example.com",
+      "value": "vc-domain-verify=abc123def456",
+      "reason": "Domain verification"
+    },
+    {
+      "type": "A",
+      "domain": "blog.example.com",
+      "value": "76.76.21.21",
+      "reason": "Point domain to Vercel"
+    }
+  ]
+}
+```
+
+```json Error - No Domain
+{
+  "error": "Domain is required"
+}
+```
+
+```json Error - Server Config
+{
+  "error": "Server misconfiguration"
+}
+```
+
+</ResponseExample>

@@ -1,0 +1,116 @@
+---
+title: 'Get Settings'
+api: 'GET /api/settings'
+description: 'Retrieve the current user site settings'
+---
+
+Retrieves the authenticated user's site settings. If no settings exist, default settings are automatically created and returned.
+
+## Authentication
+
+Requires authentication via Authorization header with Bearer token.
+
+## Response
+
+<ResponseField name="id" type="string">
+  Unique identifier for the settings document
+</ResponseField>
+
+<ResponseField name="userId" type="string">
+  ID of the user who owns these settings
+</ResponseField>
+
+<ResponseField name="siteName" type="string">
+  Display name of the site
+</ResponseField>
+
+<ResponseField name="siteDescription" type="string">
+  Description of the site
+</ResponseField>
+
+<ResponseField name="customDomain" type="string | null">
+  Custom domain configured for the site
+</ResponseField>
+
+<ResponseField name="subdomain" type="string | null">
+  Subdomain for the site (e.g., blog-abc123)
+</ResponseField>
+
+<ResponseField name="twitterLink" type="string | null">
+  Twitter/X profile URL
+</ResponseField>
+
+<ResponseField name="linkedinLink" type="string | null">
+  LinkedIn profile URL
+</ResponseField>
+
+<ResponseField name="githubLink" type="string | null">
+  GitHub profile URL
+</ResponseField>
+
+<ResponseField name="websiteLink" type="string | null">
+  Personal website URL
+</ResponseField>
+
+<ResponseField name="dribbbleLink" type="string | null">
+  Dribbble profile URL
+</ResponseField>
+
+<ResponseField name="huggingfaceLink" type="string | null">
+  Hugging Face profile URL
+</ResponseField>
+
+<ResponseField name="leetcodeLink" type="string | null">
+  LeetCode profile URL
+</ResponseField>
+
+<ResponseField name="newsletterEmail" type="string | null">
+  Newsletter subscription email address
+</ResponseField>
+
+<ResponseField name="domainStatus" type="string | null">
+  Status of the custom domain. Possible values: `pending`, `verified`, `active`, `failed`, or `null`
+</ResponseField>
+
+<ResponseField name="createdAt" type="string">
+  ISO 8601 timestamp when settings were created
+</ResponseField>
+
+<ResponseField name="updatedAt" type="string">
+  ISO 8601 timestamp when settings were last updated
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl -X GET https://api.dyeink.com/api/settings \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json Response
+{
+  "id": "507f1f77bcf86cd799439011",
+  "userId": "user123",
+  "siteName": "My Awesome Blog",
+  "siteDescription": "Thoughts on technology and design",
+  "customDomain": "blog.example.com",
+  "subdomain": "blog-abc123",
+  "twitterLink": "https://twitter.com/username",
+  "linkedinLink": "https://linkedin.com/in/username",
+  "githubLink": "https://github.com/username",
+  "websiteLink": "https://example.com",
+  "dribbbleLink": null,
+  "huggingfaceLink": null,
+  "leetcodeLink": null,
+  "newsletterEmail": "newsletter@example.com",
+  "domainStatus": "active",
+  "createdAt": "2024-01-15T10:30:00.000Z",
+  "updatedAt": "2024-03-01T14:20:00.000Z"
+}
+```
+
+</ResponseExample>

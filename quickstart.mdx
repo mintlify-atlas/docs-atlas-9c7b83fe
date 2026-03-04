@@ -1,80 +1,165 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quickstart
+description: Get started with Dyeink in minutes - from account setup to publishing your first post
 ---
 
-## Get started in three steps
+## Welcome to Dyeink
 
-Get your documentation site running locally and make your first customization.
+This guide will walk you through setting up your blog and publishing your first post. You'll be up and running in less than 10 minutes.
 
-### Step 1: Set up your local environment
+## Prerequisites
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+Before you begin, make sure you have:
 
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
-
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
-
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 3: Go live
-
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
-
-## Next steps
-
-Now that you have your docs running, explore these key features:
-
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
+- A valid email address for account registration
+- Auth0 authentication configured (for self-hosted deployments)
+- MongoDB database connection (for self-hosted deployments)
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+If you're using the hosted version of Dyeink, authentication and database are already configured for you.
 </Note>
+
+## Getting started
+
+<Steps>
+  <Step title="Create your account">
+    Sign up for Dyeink using your email address or social login (GitHub, Google).
+    
+    When you first sign in, Dyeink automatically creates your account profile and initializes your blog settings.
+    
+    ```javascript
+    // Authentication flow using Auth0
+    const auth0 = await createAuth0Client({
+      domain: import.meta.env.VITE_AUTH0_DOMAIN,
+      clientId: import.meta.env.VITE_AUTH0_CLIENT_ID,
+      authorizationParams: {
+        redirect_uri: window.location.origin,
+        audience: import.meta.env.VITE_AUTH0_AUDIENCE,
+      },
+    });
+    
+    await auth0.loginWithRedirect();
+    ```
+    
+    <Tip>
+    Your account is secured with Auth0, providing enterprise-grade authentication with support for social logins, multi-factor authentication, and more.
+    </Tip>
+  </Step>
+
+  <Step title="Configure your blog">
+    After signing in, navigate to **Settings** to configure your blog:
+    
+    - **Site name**: Choose a name for your blog
+    - **Description**: Add a brief description (used for SEO)
+    - **Subdomain**: Pick a unique subdomain (e.g., `yourblog.dyeink.com`)
+    - **Social links**: Add your Twitter, GitHub, LinkedIn, etc.
+    
+    ```javascript
+    // Initialize site settings
+    await settingsService.initialize({
+      siteName: 'My Blog',
+      siteDescription: 'Thoughts on tech and design',
+      subdomain: 'myblog'
+    });
+    ```
+    
+    <Warning>
+    Subdomain names are unique and cannot be changed once set. Choose carefully!
+    </Warning>
+  </Step>
+
+  <Step title="Create your first post">
+    You're ready to write! Click **New Post** from your dashboard.
+    
+    ### Writing your post
+    
+    1. **Add a title** - Make it compelling and descriptive
+    2. **Write your content** - Use the rich text editor to format your post
+    3. **Add a cover image** - Upload an eye-catching featured image
+    4. **Set an excerpt** - A brief summary for previews
+    5. **Choose a slug** - URL-friendly identifier (auto-generated from title)
+    
+    ### Publishing
+    
+    - **Save as draft** - Keep working on it later
+    - **Publish** - Make it live for the world to see
+    
+    ```javascript
+    // Create a new post
+    const post = await postService.create({
+      title: 'My First Post',
+      slug: 'my-first-post',
+      content: '<p>Hello, world!</p>',
+      excerpt: 'My very first blog post on Dyeink',
+      coverImage: 'https://...',
+      published: true
+    });
+    ```
+    
+    <Info>
+    Published posts are immediately visible at `yourblog.dyeink.com/posts/your-post-slug`
+    </Info>
+  </Step>
+
+  <Step title="View your blog">
+    Your blog is now live! Visit your subdomain to see your published posts.
+    
+    - Your blog homepage: `https://yourblog.dyeink.com`
+    - Individual posts: `https://yourblog.dyeink.com/posts/your-post-slug`
+    
+    <Tip>
+    Share your blog URL on social media to start building your audience!
+    </Tip>
+  </Step>
+</Steps>
+
+## What's next?
+
+Now that you've published your first post, explore more features:
+
+<CardGroup cols={2}>
+  <Card title="Connect a custom domain" icon="globe" href="/features/custom-domains">
+    Use your own domain name instead of a subdomain
+  </Card>
+  <Card title="Track your analytics" icon="chart-line" href="/features/analytics">
+    See how many people are reading your posts
+  </Card>
+  <Card title="Build your audience" icon="users" href="/features/subscribers">
+    Collect email subscribers for your newsletter
+  </Card>
+  <Card title="Customize your blog" icon="palette" href="/features/posts">
+    Learn about all editor features and customization options
+  </Card>
+</CardGroup>
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Can I import posts from another platform?">
+    Currently, Dyeink doesn't have a built-in import tool. However, you can use the API to programmatically create posts. See the [API Reference](/api-reference/posts/create) for details.
+  </Accordion>
+  
+  <Accordion title="How do I add images to my posts?">
+    Simply click the image icon in the editor toolbar and upload your image. Images are automatically compressed and stored in Cloudflare R2 for fast delivery.
+  </Accordion>
+  
+  <Accordion title="Can I schedule posts for later?">
+    Post scheduling is not currently available, but it's on our roadmap. For now, save posts as drafts and publish them manually when ready.
+  </Accordion>
+  
+  <Accordion title="Is there a mobile app?">
+    Dyeink is fully responsive and works great in mobile browsers. A dedicated mobile app is planned for future releases.
+  </Accordion>
+</AccordionGroup>
+
+## Need help?
+
+If you run into any issues or have questions:
+
+- Check the [Core Features](/features/posts) documentation
+- Review the [Configuration](/configuration/auth0) guides
+- Explore the [API Reference](/api-reference/auth/register) for programmatic access
+
+<Card title="Configuration guides" icon="gear" href="/configuration/auth0">
+  Set up Auth0, MongoDB, storage, and deployment options
+</Card>

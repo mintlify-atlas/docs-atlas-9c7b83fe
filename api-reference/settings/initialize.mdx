@@ -1,0 +1,112 @@
+---
+title: 'Initialize Settings'
+api: 'POST /api/settings/initialize'
+description: 'Initialize settings for a new user'
+---
+
+Creates initial settings for a new user. If settings already exist for the user, returns the existing settings without modification.
+
+## Authentication
+
+Requires authentication via Authorization header with Bearer token.
+
+## Body Parameters
+
+<ParamField body="siteName" type="string" optional>
+  Display name of the site. Defaults to the user's name or "My Blog"
+</ParamField>
+
+<ParamField body="siteDescription" type="string" optional>
+  Description of the site. Defaults to an empty string
+</ParamField>
+
+<ParamField body="subdomain" type="string" optional>
+  Subdomain for the site. Defaults to `blog-{userId}` format
+</ParamField>
+
+## Response
+
+Returns the created or existing settings object.
+
+<ResponseField name="id" type="string">
+  Unique identifier for the settings document
+</ResponseField>
+
+<ResponseField name="userId" type="string">
+  ID of the user who owns these settings
+</ResponseField>
+
+<ResponseField name="siteName" type="string">
+  Display name of the site
+</ResponseField>
+
+<ResponseField name="siteDescription" type="string">
+  Description of the site
+</ResponseField>
+
+<ResponseField name="customDomain" type="string | null">
+  Custom domain (null for new settings)
+</ResponseField>
+
+<ResponseField name="subdomain" type="string | null">
+  Subdomain for the site
+</ResponseField>
+
+<ResponseField name="domainStatus" type="string | null">
+  Status of the custom domain (null for new settings)
+</ResponseField>
+
+<ResponseField name="createdAt" type="string">
+  ISO 8601 timestamp when settings were created
+</ResponseField>
+
+<ResponseField name="updatedAt" type="string">
+  ISO 8601 timestamp when settings were last updated
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl -X POST https://api.dyeink.com/api/settings/initialize \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "siteName": "My New Blog",
+    "siteDescription": "Welcome to my blog",
+    "subdomain": "my-unique-blog"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json New Settings Created (201)
+{
+  "id": "507f1f77bcf86cd799439011",
+  "userId": "user123",
+  "siteName": "My New Blog",
+  "siteDescription": "Welcome to my blog",
+  "customDomain": null,
+  "subdomain": "my-unique-blog",
+  "domainStatus": null,
+  "createdAt": "2024-03-04T10:30:00.000Z",
+  "updatedAt": "2024-03-04T10:30:00.000Z"
+}
+```
+
+```json Existing Settings Returned (200)
+{
+  "id": "507f1f77bcf86cd799439011",
+  "userId": "user123",
+  "siteName": "Existing Blog",
+  "siteDescription": "My existing blog description",
+  "customDomain": null,
+  "subdomain": "blog-abc123",
+  "domainStatus": null,
+  "createdAt": "2024-01-15T10:30:00.000Z",
+  "updatedAt": "2024-01-15T10:30:00.000Z"
+}
+```
+
+</ResponseExample>

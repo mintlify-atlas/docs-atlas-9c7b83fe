@@ -1,97 +1,239 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Dyeink Documentation"
+description: "A fast, minimalistic blogging platform with custom domains, analytics, and newsletter support"
+mode: "custom"
 ---
 
-## Setting up
+<div className="relative overflow-hidden bg-black py-20 px-4">
+  <div className="absolute inset-0 bg-gradient-to-b from-[#040404] via-black to-black opacity-90"></div>
+  <div className="relative max-w-6xl mx-auto">
+    <div className="text-center">
+      <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight" style={{ fontFamily: 'Eurostile, sans-serif' }}>
+        Welcome to Dyeink
+      </h1>
+      <p className="text-lg sm:text-xl text-[#b0b0b0] max-w-3xl mx-auto mb-10 leading-relaxed" style={{ fontFamily: 'Inter, sans-serif' }}>
+        Build and manage your minimalistic blog with custom domains, powerful analytics, and seamless newsletter integration. Fast, elegant, and developer-friendly.
+      </p>
+      <div className="flex flex-wrap justify-center gap-4">
+        <a 
+          href="/quickstart" 
+          className="inline-flex items-center px-8 py-3 bg-white/10 hover:bg-white/20 text-[#cccccc] font-semibold rounded-[20px] border border-white/20 hover:border-white/30 transition-all no-underline"
+          style={{ fontFamily: 'Inter, sans-serif' }}
+        >
+          Get Started
+          <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a 
+          href="/api-reference/auth/register" 
+          className="inline-flex items-center px-8 py-3 bg-transparent hover:bg-white/10 text-[#cccccc] font-semibold rounded-[20px] border border-white/20 hover:border-white/30 transition-all no-underline"
+          style={{ fontFamily: 'Inter, sans-serif' }}
+        >
+          Explore API
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
 
-Get your documentation site up and running in minutes.
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-3xl font-semibold text-gray-900 dark:text-white mb-3" style={{ fontFamily: 'Eurostile, sans-serif' }}>
+    Quick start
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8" style={{ fontFamily: 'Inter, sans-serif' }}>
+    Get your blog up and running in minutes
+  </p>
+  
+  <Steps>
+    <Step title="Set up authentication">
+      Create an Auth0 account and configure your application credentials. Dyeink uses Auth0 for secure user authentication.
+      
+      ```bash
+      # Add your Auth0 credentials to environment variables
+      VITE_AUTH0_DOMAIN=your-tenant.auth0.com
+      VITE_AUTH0_CLIENT_ID=your-client-id
+      VITE_AUTH0_AUDIENCE=https://api.dyeink.com
+      ```
+      
+      <Tip>Check out the [Auth0 configuration guide](/configuration/auth0) for detailed setup instructions.</Tip>
+    </Step>
+    
+    <Step title="Configure your database">
+      Set up MongoDB to store your blog posts, settings, and subscriber data. Dyeink supports both MongoDB Atlas and self-hosted instances.
+      
+      ```bash
+      # Configure MongoDB connection
+      MONGODB_URI=mongodb+srv://user:pass@cluster.mongodb.net/dyeink
+      ```
+      
+      <Note>View the complete [MongoDB setup guide](/configuration/mongodb) for production configurations.</Note>
+    </Step>
+    
+    <Step title="Create your first post">
+      Register your account and start writing. Use the rich text editor to create beautiful blog posts with markdown support.
+      
+      ```bash
+      # Deploy your blog
+      npm run build
+      ```
+      
+      <Info>Learn more about [post management features](/features/posts) including drafts, publishing, and SEO optimization.</Info>
+    </Step>
+  </Steps>
+</div>
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
-  </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
-  </Card>
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-3xl font-semibold text-gray-900 dark:text-white mb-3" style={{ fontFamily: 'Eurostile, sans-serif' }}>
+    Core features
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8" style={{ fontFamily: 'Inter, sans-serif' }}>
+    Everything you need to build a professional blog
+  </p>
+  
+  <CardGroup cols={2}>
     <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
-  </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
-  </Card>
-</Columns>
+      title="Content management"
+      icon="pen-to-square"
+      href="/features/posts"
+    >
+      Create, edit, and publish blog posts with a rich text editor. Support for markdown, cover images, and SEO optimization.
+    </Card>
+    <Card
+      title="Custom domains"
+      icon="globe"
+      href="/features/custom-domains"
+    >
+      Connect your own domain or use a subdomain. Automatic SSL certificates and DNS configuration.
+    </Card>
+    <Card
+      title="Analytics dashboard"
+      icon="chart-line"
+      href="/features/analytics"
+    >
+      Track page views, shares, and engagement metrics. Understand your audience with detailed analytics.
+    </Card>
+    <Card
+      title="Newsletter system"
+      icon="envelope"
+      href="/features/subscribers"
+    >
+      Build your audience with built-in subscriber management. Export subscriber lists and track growth.
+    </Card>
+  </CardGroup>
+</div>
 
-## Create beautiful pages
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-3xl font-semibold text-gray-900 dark:text-white mb-3" style={{ fontFamily: 'Eurostile, sans-serif' }}>
+    Configuration & deployment
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8" style={{ fontFamily: 'Inter, sans-serif' }}>
+    Deploy and configure your blog platform
+  </p>
+  
+  <CardGroup cols={2}>
+    <Card
+      title="Auth0 setup"
+      icon="lock"
+      href="/configuration/auth0"
+    >
+      Configure Auth0 for user authentication and authorization. Set up social logins and user management.
+    </Card>
+    <Card
+      title="MongoDB database"
+      icon="database"
+      href="/configuration/mongodb"
+    >
+      Connect to MongoDB Atlas or self-hosted instances. Configure data models and indexes.
+    </Card>
+    <Card
+      title="Media storage"
+      icon="cloud"
+      href="/configuration/storage"
+    >
+      Set up Cloudflare R2 for image uploads and media storage. Configure CDN and public access.
+    </Card>
+    <Card
+      title="Deployment guide"
+      icon="rocket"
+      href="/configuration/deployment"
+    >
+      Deploy to Vercel, Cloudflare Workers, or your own infrastructure. Environment configuration and CI/CD.
+    </Card>
+  </CardGroup>
+</div>
 
-Everything you need to create world-class documentation.
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-3xl font-semibold text-gray-900 dark:text-white mb-3" style={{ fontFamily: 'Eurostile, sans-serif' }}>
+    API reference
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8" style={{ fontFamily: 'Inter, sans-serif' }}>
+    Explore the complete REST API documentation
+  </p>
+  
+  <CardGroup cols={3}>
+    <Card
+      title="Authentication"
+      icon="key"
+      href="/api-reference/auth/register"
+    >
+      User registration, authentication, and account management endpoints.
+    </Card>
+    <Card
+      title="Posts"
+      icon="file-lines"
+      href="/api-reference/posts/create"
+    >
+      Create, read, update, and delete blog posts. Query and filter operations.
+    </Card>
+    <Card
+      title="Settings"
+      icon="gear"
+      href="/api-reference/settings/get"
+    >
+      Manage site settings, branding, and configuration options.
+    </Card>
+    <Card
+      title="Domains"
+      icon="link"
+      href="/api-reference/domains/list"
+    >
+      Add and verify custom domains. Configure DNS and SSL certificates.
+    </Card>
+    <Card
+      title="Analytics"
+      icon="chart-simple"
+      href="/api-reference/stats/dashboard"
+    >
+      Retrieve analytics data, track page views, and monitor engagement.
+    </Card>
+    <Card
+      title="Subscribers"
+      icon="users"
+      href="/api-reference/subscribers/list"
+    >
+      Manage newsletter subscribers and export contact lists.
+    </Card>
+  </CardGroup>
+</div>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <div className="bg-[#000000] dark:bg-[#1a1d27] border border-gray-200 dark:border-[#27272a] rounded-2xl p-10 text-center">
+    <h2 className="text-3xl font-semibold text-gray-900 dark:text-white mb-4" style={{ fontFamily: 'Eurostile, sans-serif' }}>
+      Ready to build your blog?
+    </h2>
+    <p className="text-base text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto" style={{ fontFamily: 'Inter, sans-serif' }}>
+      Start creating your minimalistic blog today with Dyeink. Fast setup, powerful features, and complete customization.
+    </p>
+    <a 
+      href="/quickstart" 
+      className="inline-flex items-center px-8 py-3 bg-white/10 hover:bg-white/20 text-[#cccccc] dark:text-white font-semibold rounded-[20px] border border-white/20 hover:border-white/30 transition-all no-underline"
+      style={{ fontFamily: 'Inter, sans-serif' }}
+    >
+      Get Started Now
+      <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+      </svg>
+    </a>
+  </div>
+</div>

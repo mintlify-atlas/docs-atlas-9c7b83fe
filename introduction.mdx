@@ -1,0 +1,142 @@
+---
+title: Introduction
+description: Welcome to Dyeink - a fast, minimalistic blogging platform for creators who value simplicity and performance
+---
+
+## What is Dyeink?
+
+Dyeink is a modern SaaS blogging platform designed for creators who want to focus on writing without the complexity of traditional content management systems. Built with performance and user experience at its core, Dyeink provides everything you need to create, publish, and manage your blog.
+
+<CardGroup cols={2}>
+  <Card title="Lightning fast" icon="bolt">
+    Built on React and Vite for instant page loads and smooth interactions
+  </Card>
+  <Card title="Minimalistic editor" icon="pen-to-square">
+    A distraction-free writing experience that gets out of your way
+  </Card>
+  <Card title="Custom domains" icon="globe">
+    Connect your own domain or use a Dyeink subdomain
+  </Card>
+  <Card title="Secure by default" icon="shield">
+    Enterprise-grade authentication powered by Auth0
+  </Card>
+</CardGroup>
+
+## Key features
+
+### Writing experience
+
+Dyeink's editor is designed to be invisible. No complex formatting menus, no distractions - just you and your words. The toolbar provides essential formatting options when you need them:
+
+- Rich text formatting (bold, italic, underline)
+- Lists (ordered and unordered)
+- Blockquotes and links
+- Image uploads with automatic compression
+- Text alignment controls
+
+<Tip>
+All images are automatically compressed and optimized before upload to ensure fast page loads for your readers.
+</Tip>
+
+### Design
+
+Every aspect of Dyeink is carefully crafted with attention to detail:
+
+- **Dark mode support** - Seamless switching between light and dark themes
+- **Responsive layout** - Beautiful on every device, from mobile to desktop
+- **Clean typography** - Optimized for readability
+- **Smooth animations** - Delightful micro-interactions throughout
+
+### Publication management
+
+<Steps>
+  <Step title="Configure your publication">
+    Set your publication name, description, and social links
+  </Step>
+  <Step title="Choose your identity">
+    Use a Dyeink subdomain (e.g., `yourname.dyeink.com`) or connect your custom domain
+  </Step>
+  <Step title="Start writing">
+    Create posts, save drafts, and publish when ready
+  </Step>
+  <Step title="Track performance">
+    Monitor views, engagement, and subscriber growth
+  </Step>
+</Steps>
+
+## Architecture overview
+
+Dyeink is built on a modern, scalable architecture:
+
+### Frontend
+
+- **Framework**: React 18 with Vite for lightning-fast builds
+- **Language**: TypeScript for type safety
+- **Styling**: Tailwind CSS for responsive design
+- **State**: Zustand for lightweight global state management
+- **Routing**: React Router for client-side navigation
+- **Auth**: Auth0 SPA SDK with local storage persistence
+
+### Backend
+
+- **API**: Fastify - one of the fastest Node.js web frameworks
+- **Database**: MongoDB with Mongoose ODM
+- **Authentication**: Auth0 with JWT verification
+- **Storage**: Cloudflare R2 for image hosting
+- **Deployment**: Cloudflare Workers for edge computing
+
+<Info>
+Dyeink can be deployed to Cloudflare Workers for global edge performance, or to traditional Node.js hosting platforms like Railway or Render.
+</Info>
+
+### Data flow
+
+```mermaid
+graph LR
+    A[React Frontend] --> B[Fastify API]
+    B --> C[MongoDB]
+    B --> D[Auth0]
+    B --> E[Cloudflare R2]
+    A --> D
+```
+
+1. **Authentication**: Users authenticate via Auth0, receiving a JWT token
+2. **API requests**: Frontend makes authenticated requests to the Fastify backend
+3. **Data storage**: Posts and settings are stored in MongoDB
+4. **Media uploads**: Images are uploaded to Cloudflare R2 storage
+5. **Domain routing**: Custom domains are managed via Vercel DNS
+
+## Security
+
+Dyeink implements multiple layers of security:
+
+- **Auth0 authentication** - Industry-standard OAuth 2.0 and OpenID Connect
+- **JWT verification** - All API requests are verified using JWKS
+- **Secure token storage** - Tokens stored in browser's local storage with refresh token rotation
+- **Content sanitization** - User-generated content is sanitized using DOMPurify
+- **HTTPS everywhere** - All traffic encrypted in transit
+
+<Warning>
+Never commit environment files (`.env`) to version control. These contain sensitive API keys and secrets.
+</Warning>
+
+## Performance
+
+Speed is a core principle of Dyeink:
+
+- **Sub-second page loads** - Vite's optimized bundling and code splitting
+- **Lazy loading** - Components and images load on demand
+- **Image optimization** - Automatic compression before upload
+- **Edge deployment** - Optional Cloudflare Workers deployment for global performance
+- **Efficient state** - Zustand provides minimal re-renders
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get started with Dyeink in minutes
+  </Card>
+  <Card title="Migration guide" icon="arrow-right-arrow-left" href="/migration">
+    Migrate from Supabase to the current stack
+  </Card>
+</CardGroup>

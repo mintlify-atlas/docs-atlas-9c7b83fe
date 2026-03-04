@@ -1,0 +1,78 @@
+---
+title: 'Connect Domain'
+api: 'POST /api/domains/connect'
+description: 'Connect a custom domain to the Vercel project'
+---
+
+Connects a custom domain to the Vercel project by adding it to the project's domain configuration. This endpoint communicates directly with the Vercel API.
+
+## Body Parameters
+
+<ParamField body="domain" type="string" required>
+  The custom domain to connect (e.g., "blog.example.com")
+</ParamField>
+
+## Response
+
+Returns the Vercel API response containing domain configuration details.
+
+<ResponseField name="name" type="string">
+  The domain name
+</ResponseField>
+
+<ResponseField name="verified" type="boolean">
+  Whether the domain is verified
+</ResponseField>
+
+<ResponseField name="verification" type="object[]" optional>
+  Array of DNS records needed for verification (only present when not verified)
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl -X POST https://api.dyeink.com/api/domains/connect \
+  -H "Content-Type: application/json" \
+  -d '{
+    "domain": "blog.example.com"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json Success
+{
+  "name": "blog.example.com",
+  "verified": false,
+  "verification": [
+    {
+      "type": "TXT",
+      "domain": "_vercel.blog.example.com",
+      "value": "vc-domain-verify=abc123def456",
+      "reason": "Domain verification"
+    }
+  ]
+}
+```
+
+```json Error - No Domain
+{
+  "error": "Domain is required"
+}
+```
+
+```json Error - Server Config
+{
+  "error": "Server misconfiguration"
+}
+```
+
+```json Error - Vercel Failure
+{
+  "error": "Failed to add domain to Vercel"
+}
+```
+
+</ResponseExample>

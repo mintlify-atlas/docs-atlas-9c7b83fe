@@ -1,0 +1,110 @@
+---
+title: 'Get Domain Status'
+api: 'GET /api/domains'
+description: 'Get the status of the current user custom domain'
+---
+
+Retrieves the custom domain configuration and verification status for the authenticated user. Checks the current verification status with Vercel and updates the domain status if it has been verified.
+
+## Authentication
+
+Requires authentication via Authorization header with Bearer token.
+
+## Response
+
+### When no domain is configured:
+
+<ResponseField name="hasDomain" type="boolean">
+  Returns `false` when no custom domain is configured
+</ResponseField>
+
+### When a domain is configured:
+
+<ResponseField name="hasDomain" type="boolean">
+  Returns `true` when a custom domain is configured
+</ResponseField>
+
+<ResponseField name="domain" type="string">
+  The custom domain configured for the site
+</ResponseField>
+
+<ResponseField name="status" type="string">
+  Current status in the database. Possible values: `pending`, `verified`, `active`, `failed`
+</ResponseField>
+
+<ResponseField name="verified" type="boolean">
+  Whether the domain is verified with Vercel
+</ResponseField>
+
+<ResponseField name="verification" type="object[]">
+  Array of verification records required to verify the domain
+  
+  <Expandable title="verification properties">
+    <ResponseField name="type" type="string">
+      Type of DNS record (e.g., `TXT`, `A`, `CNAME`)
+    </ResponseField>
+    
+    <ResponseField name="domain" type="string">
+      Domain or subdomain where the record should be added
+    </ResponseField>
+    
+    <ResponseField name="value" type="string">
+      Value for the DNS record
+    </ResponseField>
+    
+    <ResponseField name="reason" type="string">
+      Explanation of why this record is needed
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl -X GET https://api.dyeink.com/api/domains \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json No Domain
+{
+  "hasDomain": false
+}
+```
+
+```json Domain Configured
+{
+  "hasDomain": true,
+  "domain": "blog.example.com",
+  "status": "pending",
+  "verified": false,
+  "verification": [
+    {
+      "type": "TXT",
+      "domain": "_vercel.blog.example.com",
+      "value": "vc-domain-verify=abc123def456",
+      "reason": "Domain verification"
+    },
+    {
+      "type": "A",
+      "domain": "blog.example.com",
+      "value": "76.76.21.21",
+      "reason": "Point domain to Vercel"
+    }
+  ]
+}
+```
+
+```json Verified Domain
+{
+  "hasDomain": true,
+  "domain": "blog.example.com",
+  "status": "active",
+  "verified": true
+}
+```
+
+</ResponseExample>

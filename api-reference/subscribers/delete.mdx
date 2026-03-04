@@ -1,0 +1,85 @@
+---
+title: 'Delete Subscriber'
+api: 'DELETE /api/subscribers/:id'
+description: "Remove a subscriber from the authenticated user's blog"
+---
+
+## Authentication
+
+This endpoint requires authentication. Include a valid session cookie or authentication token.
+
+## Path Parameters
+
+<ParamField path="id" type="string" required>
+  The unique identifier of the subscriber to delete
+</ParamField>
+
+## Response
+
+<ResponseField name="success" type="boolean" required>
+  Indicates whether the subscriber was successfully deleted
+</ResponseField>
+
+## Example Request
+
+```bash cURL
+curl -X DELETE https://api.dyeink.com/api/subscribers/507f1f77bcf86cd799439011 \
+  -H "Cookie: session=your-session-token"
+```
+
+## Example Response
+
+```json
+{
+  "success": true
+}
+```
+
+## Error Responses
+
+<ResponseField name="401 Unauthorized">
+  User is not authenticated
+  
+  ```json
+  {
+    "error": "Not authenticated"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="404 Not Found">
+  Blog not found for the authenticated user
+  
+  ```json
+  {
+    "error": "Blog not found"
+  }
+  ```
+  
+  or
+  
+  Subscriber not found or doesn't belong to the user's blog
+  
+  ```json
+  {
+    "error": "Subscriber not found"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="500 Internal Server Error">
+  Failed to delete the subscriber
+  
+  ```json
+  {
+    "error": "Failed to delete subscriber"
+  }
+  ```
+</ResponseField>
+
+## Notes
+
+- This endpoint permanently deletes the subscriber record from the database
+- Users can only delete subscribers from their own blog
+- The endpoint verifies ownership before allowing deletion
+- For a public unsubscribe option, see the POST `/api/subscribers/unsubscribe` endpoint

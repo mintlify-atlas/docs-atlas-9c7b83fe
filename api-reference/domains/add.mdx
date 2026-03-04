@@ -1,0 +1,65 @@
+---
+title: 'Add Domain'
+api: 'POST /api/domains/add'
+description: 'Add a custom domain to Vercel project'
+---
+
+Adds a custom domain to the Vercel project. This is an internal endpoint that communicates with the Vercel API to register the domain.
+
+## Body Parameters
+
+<ParamField body="domain" type="string" required>
+  The custom domain to add (e.g., "blog.example.com")
+</ParamField>
+
+## Response
+
+<ResponseField name="success" type="boolean">
+  Whether the domain was successfully added
+</ResponseField>
+
+<ResponseField name="verified" type="boolean">
+  Whether the domain is immediately verified (rare, usually when domain was previously configured)
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl -X POST https://api.dyeink.com/api/domains/add \
+  -H "Content-Type: application/json" \
+  -d '{
+    "domain": "blog.example.com"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json Success
+{
+  "success": true,
+  "verified": false
+}
+```
+
+```json Already Verified
+{
+  "success": true,
+  "verified": true
+}
+```
+
+```json Error - No Domain
+{
+  "error": "Domain required"
+}
+```
+
+```json Error - Vercel Failure
+{
+  "error": "Failed to add domain to Vercel"
+}
+```
+
+</ResponseExample>

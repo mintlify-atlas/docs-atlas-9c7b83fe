@@ -1,0 +1,96 @@
+---
+title: "Delete User Account"
+description: "Permanently delete the authenticated user's account and all associated data"
+---
+
+## DELETE /api/auth/delete
+
+Permanently deletes the authenticated user's account, including their Auth0 profile and all associated data from the database.
+
+### Authentication
+
+Requires Auth0 JWT token in the Authorization header.
+
+```bash
+Authorization: Bearer <auth0_jwt_token>
+```
+
+### Response
+
+<ResponseField name="success" type="boolean">
+  Indicates whether the deletion was successful
+</ResponseField>
+
+### Example Request
+
+```bash cURL
+curl -X DELETE https://api.dyeink.com/api/auth/delete \
+  -H "Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."
+```
+
+### Example Response
+
+```json
+{
+  "success": true
+}
+```
+
+### Error Responses
+
+<ResponseField name="401 Unauthorized" type="object">
+  Authentication token is missing or invalid
+  
+  ```json
+  {
+    "error": "Unauthorized"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="405 Method Not Allowed" type="object">
+  Request method is not DELETE or POST
+  
+  ```json
+  {
+    "error": "Method not allowed"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="500 Internal Server Error" type="object">
+  Server encountered an error processing the request
+  
+  ```json
+  {
+    "error": "Failed to delete user"
+  }
+  ```
+</ResponseField>
+
+### Data Deletion
+
+This endpoint performs the following deletions:
+
+1. **Auth0 Profile**: Removes the user from Auth0 (if `AUTH0_MANAGEMENT_API_TOKEN` is configured)
+2. **User Record**: Deletes the user document from the database
+3. **Site Settings**: Removes the user's site configuration
+4. **Posts**: Deletes all posts created by the user
+
+### Important Notes
+
+<Warning>
+  This action is **irreversible**. All user data, including posts and site settings, will be permanently deleted.
+</Warning>
+
+- The operation attempts to delete the Auth0 user profile, but continues even if this fails
+- All database records associated with the user are deleted in parallel
+- The user's JWT token will be invalidated after deletion
+- This endpoint accepts both DELETE and POST methods for compatibility
+
+### Environment Requirements
+
+For complete account deletion including Auth0:
+
+- `AUTH0_DOMAIN`: Your Auth0 domain
+- `AUTH0_MANAGEMENT_API_TOKEN`: Auth0 Management API token with `delete:users` scope

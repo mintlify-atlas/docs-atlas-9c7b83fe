@@ -1,0 +1,155 @@
+---
+title: "Get Public Posts"
+api: "GET /api/posts/public"
+description: "Retrieve all published posts for a blog by subdomain or custom domain"
+---
+
+Retrieves all published posts for a specific blog identified by its subdomain or custom domain. This endpoint is used to display posts on public blog sites.
+
+## Authentication
+
+No authentication required. Only published posts are returned.
+
+## Query Parameters
+
+<ParamField query="subdomain" type="string">
+  The subdomain of the blog (e.g., "myblog" for myblog.dyeink.com). Either subdomain or customDomain must be provided.
+</ParamField>
+
+<ParamField query="customDomain" type="string">
+  The custom domain of the blog (e.g., "blog.example.com"). Either subdomain or customDomain must be provided.
+</ParamField>
+
+## Response
+
+<ResponseField name="posts" type="array">
+  Array of published post objects, sorted by publication date (newest first)
+  
+  <ResponseField name="id" type="string">
+    Unique identifier for the post
+  </ResponseField>
+  
+  <ResponseField name="userId" type="string">
+    ID of the user who owns the post
+  </ResponseField>
+  
+  <ResponseField name="title" type="string">
+    The title of the post
+  </ResponseField>
+  
+  <ResponseField name="slug" type="string">
+    URL-friendly identifier
+  </ResponseField>
+  
+  <ResponseField name="content" type="string">
+    The main content of the post
+  </ResponseField>
+  
+  <ResponseField name="excerpt" type="string">
+    Short summary of the post
+  </ResponseField>
+  
+  <ResponseField name="coverImage" type="string">
+    URL of the cover image
+  </ResponseField>
+  
+  <ResponseField name="published" type="boolean">
+    Always true for this endpoint
+  </ResponseField>
+  
+  <ResponseField name="publishedAt" type="string">
+    ISO 8601 timestamp of publication
+  </ResponseField>
+  
+  <ResponseField name="views" type="number">
+    Number of views
+  </ResponseField>
+  
+  <ResponseField name="shares" type="number">
+    Number of shares
+  </ResponseField>
+  
+  <ResponseField name="createdAt" type="string">
+    ISO 8601 timestamp of creation
+  </ResponseField>
+  
+  <ResponseField name="updatedAt" type="string">
+    ISO 8601 timestamp of last update
+  </ResponseField>
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL (Subdomain)
+curl -X GET "https://api.dyeink.com/api/posts/public?subdomain=myblog"
+```
+
+```bash cURL (Custom Domain)
+curl -X GET "https://api.dyeink.com/api/posts/public?customDomain=blog.example.com"
+```
+
+```javascript JavaScript
+// Fetch by subdomain
+const response = await fetch('https://api.dyeink.com/api/posts/public?subdomain=myblog');
+const data = await response.json();
+console.log(data.posts);
+
+// Or fetch by custom domain
+const response2 = await fetch('https://api.dyeink.com/api/posts/public?customDomain=blog.example.com');
+const data2 = await response2.json();
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200 - Success
+{
+  "posts": [
+    {
+      "id": "507f1f77bcf86cd799439011",
+      "userId": "507f191e810c19729de860ea",
+      "title": "Latest Blog Post",
+      "slug": "latest-blog-post",
+      "content": "# Hello World\n\nThis is my latest post.",
+      "excerpt": "A brief introduction",
+      "coverImage": "https://example.com/cover.jpg",
+      "published": true,
+      "publishedAt": "2026-03-04T10:30:00.000Z",
+      "views": 150,
+      "shares": 12,
+      "createdAt": "2026-03-04T10:00:00.000Z",
+      "updatedAt": "2026-03-04T10:30:00.000Z"
+    },
+    {
+      "id": "507f1f77bcf86cd799439012",
+      "userId": "507f191e810c19729de860ea",
+      "title": "Previous Post",
+      "slug": "previous-post",
+      "content": "Another post content.",
+      "excerpt": "Another summary",
+      "coverImage": "",
+      "published": true,
+      "publishedAt": "2026-03-03T15:20:00.000Z",
+      "views": 89,
+      "shares": 7,
+      "createdAt": "2026-03-03T15:00:00.000Z",
+      "updatedAt": "2026-03-03T15:20:00.000Z"
+    }
+  ]
+}
+```
+
+```json 404 - Blog Not Found
+{
+  "error": "Blog not found"
+}
+```
+
+```json 500 - Server Error
+{
+  "error": "Failed to get posts"
+}
+```
+
+</ResponseExample>

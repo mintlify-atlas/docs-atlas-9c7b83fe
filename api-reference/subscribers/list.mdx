@@ -1,0 +1,94 @@
+---
+title: 'List Subscribers'
+api: 'GET /api/subscribers'
+description: "Get all active subscribers for the authenticated user's blog"
+---
+
+## Authentication
+
+This endpoint requires authentication. Include a valid session cookie or authentication token.
+
+## Response
+
+Returns a list of all active subscribers for the authenticated user's blog.
+
+<ResponseField name="subscribers" type="array" required>
+  Array of subscriber objects
+  
+  <ResponseField name="id" type="string" required>
+    Unique identifier for the subscriber
+  </ResponseField>
+  
+  <ResponseField name="email" type="string" required>
+    Email address of the subscriber
+  </ResponseField>
+  
+  <ResponseField name="verified" type="boolean" required>
+    Whether the subscriber's email has been verified
+  </ResponseField>
+  
+  <ResponseField name="createdAt" type="string" required>
+    Timestamp when the subscription was created (ISO 8601 format)
+  </ResponseField>
+</ResponseField>
+
+<ResponseField name="total" type="number" required>
+  Total count of active subscribers
+</ResponseField>
+
+## Example Request
+
+```bash cURL
+curl -X GET https://api.dyeink.com/api/subscribers \
+  -H "Cookie: session=your-session-token"
+```
+
+## Example Response
+
+```json
+{
+  "subscribers": [
+    {
+      "id": "507f1f77bcf86cd799439011",
+      "email": "[email protected]",
+      "verified": true,
+      "createdAt": "2026-03-01T10:30:00.000Z"
+    },
+    {
+      "id": "507f1f77bcf86cd799439012",
+      "email": "[email protected]",
+      "verified": false,
+      "createdAt": "2026-03-03T14:22:00.000Z"
+    }
+  ],
+  "total": 2
+}
+```
+
+## Error Responses
+
+<ResponseField name="401 Unauthorized">
+  User is not authenticated
+  
+  ```json
+  {
+    "error": "Not authenticated"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="500 Internal Server Error">
+  Failed to retrieve subscribers
+  
+  ```json
+  {
+    "error": "Failed to get subscribers"
+  }
+  ```
+</ResponseField>
+
+## Notes
+
+- Only returns active subscribers (subscribers who haven't unsubscribed)
+- Subscribers are sorted by creation date, with newest first
+- If the user has no blog settings, returns an empty array with total of 0

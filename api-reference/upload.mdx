@@ -1,0 +1,104 @@
+---
+title: 'Upload Image'
+api: 'POST /api/upload'
+description: 'Upload an image file to the storage service'
+---
+
+## Authentication
+
+This endpoint requires authentication. Include a valid session cookie or authentication token.
+
+## Request
+
+This endpoint accepts multipart/form-data with a file upload.
+
+<ParamField body="file" type="file" required>
+  The image file to upload. Must be one of the following types:
+  - image/jpeg
+  - image/png
+  - image/gif
+  - image/webp
+  
+  Maximum file size: 10MB
+</ParamField>
+
+## Response
+
+<ResponseField name="url" type="string" required>
+  The public URL of the uploaded image
+</ResponseField>
+
+## Example Request
+
+```bash cURL
+curl -X POST https://api.dyeink.com/api/upload \
+  -H "Cookie: session=your-session-token" \
+  -F "file=@/path/to/image.jpg"
+```
+
+## Example Response
+
+```json
+{
+  "url": "https://storage.dyeink.com/uploads/abc123def456.jpg"
+}
+```
+
+## Error Responses
+
+<ResponseField name="400 Bad Request">
+  No file uploaded
+  
+  ```json
+  {
+    "error": "No file uploaded"
+  }
+  ```
+  
+  or
+  
+  Invalid file type (not an accepted image format)
+  
+  ```json
+  {
+    "error": "Invalid file type"
+  }
+  ```
+  
+  or
+  
+  File exceeds 10MB size limit
+  
+  ```json
+  {
+    "error": "File too large (max 10MB)"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="401 Unauthorized">
+  User is not authenticated
+  
+  ```json
+  {
+    "error": "Not authenticated"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="500 Internal Server Error">
+  Failed to upload the image
+  
+  ```json
+  {
+    "error": "Failed to upload image"
+  }
+  ```
+</ResponseField>
+
+## Notes
+
+- Supported image formats: JPEG, PNG, GIF, WebP
+- Maximum file size is 10MB
+- The uploaded image is stored in a cloud storage service and a public URL is returned
+- For client-side uploads with presigned URLs, see POST `/api/upload/presigned`

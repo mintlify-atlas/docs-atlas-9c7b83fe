@@ -1,0 +1,194 @@
+---
+title: 'Update Settings'
+api: 'PUT /api/settings'
+description: 'Update the current user site settings'
+---
+
+Updates the authenticated user's site settings. All fields are optional and only provided fields will be updated.
+
+## Authentication
+
+Requires authentication via Authorization header with Bearer token.
+
+## Body Parameters
+
+<ParamField body="siteName" type="string" optional>
+  Display name of the site
+</ParamField>
+
+<ParamField body="siteDescription" type="string" optional>
+  Description of the site
+</ParamField>
+
+<ParamField body="customDomain" type="string | null" optional>
+  Custom domain for the site. Must be unique across all users.
+</ParamField>
+
+<ParamField body="subdomain" type="string | null" optional>
+  Subdomain for the site. Must be unique across all users.
+</ParamField>
+
+<ParamField body="twitterLink" type="string | null" optional>
+  Twitter/X profile URL
+</ParamField>
+
+<ParamField body="linkedinLink" type="string | null" optional>
+  LinkedIn profile URL
+</ParamField>
+
+<ParamField body="githubLink" type="string | null" optional>
+  GitHub profile URL
+</ParamField>
+
+<ParamField body="websiteLink" type="string | null" optional>
+  Personal website URL
+</ParamField>
+
+<ParamField body="dribbbleLink" type="string | null" optional>
+  Dribbble profile URL
+</ParamField>
+
+<ParamField body="huggingfaceLink" type="string | null" optional>
+  Hugging Face profile URL
+</ParamField>
+
+<ParamField body="leetcodeLink" type="string | null" optional>
+  LeetCode profile URL
+</ParamField>
+
+<ParamField body="newsletterEmail" type="string | null" optional>
+  Newsletter subscription email address
+</ParamField>
+
+<ParamField body="domainStatus" type="string | null" optional>
+  Status of the custom domain. Possible values: `pending`, `verified`, `active`, `failed`, or `null`
+</ParamField>
+
+<ParamField body="verifyToken" type="string | null" optional>
+  Token used for domain verification
+</ParamField>
+
+## Response
+
+Returns the updated settings object with all fields.
+
+<ResponseField name="id" type="string">
+  Unique identifier for the settings document
+</ResponseField>
+
+<ResponseField name="userId" type="string">
+  ID of the user who owns these settings
+</ResponseField>
+
+<ResponseField name="siteName" type="string">
+  Display name of the site
+</ResponseField>
+
+<ResponseField name="siteDescription" type="string">
+  Description of the site
+</ResponseField>
+
+<ResponseField name="customDomain" type="string | null">
+  Custom domain configured for the site
+</ResponseField>
+
+<ResponseField name="subdomain" type="string | null">
+  Subdomain for the site
+</ResponseField>
+
+<ResponseField name="twitterLink" type="string | null">
+  Twitter/X profile URL
+</ResponseField>
+
+<ResponseField name="linkedinLink" type="string | null">
+  LinkedIn profile URL
+</ResponseField>
+
+<ResponseField name="githubLink" type="string | null">
+  GitHub profile URL
+</ResponseField>
+
+<ResponseField name="websiteLink" type="string | null">
+  Personal website URL
+</ResponseField>
+
+<ResponseField name="dribbbleLink" type="string | null">
+  Dribbble profile URL
+</ResponseField>
+
+<ResponseField name="huggingfaceLink" type="string | null">
+  Hugging Face profile URL
+</ResponseField>
+
+<ResponseField name="leetcodeLink" type="string | null">
+  LeetCode profile URL
+</ResponseField>
+
+<ResponseField name="newsletterEmail" type="string | null">
+  Newsletter subscription email address
+</ResponseField>
+
+<ResponseField name="domainStatus" type="string | null">
+  Status of the custom domain
+</ResponseField>
+
+<ResponseField name="createdAt" type="string">
+  ISO 8601 timestamp when settings were created
+</ResponseField>
+
+<ResponseField name="updatedAt" type="string">
+  ISO 8601 timestamp when settings were last updated
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl -X PUT https://api.dyeink.com/api/settings \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "siteName": "My Updated Blog",
+    "siteDescription": "A blog about web development",
+    "githubLink": "https://github.com/myusername"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json Response
+{
+  "id": "507f1f77bcf86cd799439011",
+  "userId": "user123",
+  "siteName": "My Updated Blog",
+  "siteDescription": "A blog about web development",
+  "customDomain": null,
+  "subdomain": "blog-abc123",
+  "twitterLink": null,
+  "linkedinLink": null,
+  "githubLink": "https://github.com/myusername",
+  "websiteLink": null,
+  "dribbbleLink": null,
+  "huggingfaceLink": null,
+  "leetcodeLink": null,
+  "newsletterEmail": null,
+  "domainStatus": null,
+  "createdAt": "2024-01-15T10:30:00.000Z",
+  "updatedAt": "2024-03-04T16:45:00.000Z"
+}
+```
+
+```json Error - Subdomain Taken
+{
+  "error": "Subdomain already taken"
+}
+```
+
+```json Error - Domain In Use
+{
+  "error": "Custom domain already in use"
+}
+```
+
+</ResponseExample>

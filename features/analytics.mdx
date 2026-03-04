@@ -1,0 +1,370 @@
+---
+title: "Analytics and Stats"
+description: "Track your blog's performance with built-in analytics for views, shares, and engagement"
+---
+
+## Overview
+
+Dyeink includes built-in analytics to help you understand how your blog is performing. Track views, shares, and published posts without needing external analytics tools.
+
+<Info>
+All analytics are privacy-focused and don't track individual users or use cookies. Only aggregate statistics are collected.
+</Info>
+
+## Accessing Analytics
+
+You can view your analytics in two places:
+
+1. **Dashboard** - Quick overview of key metrics with a visual graph
+2. **Stats** - Detailed breakdown by metric type (Traffic, Sharing)
+
+Both are accessible from the admin sidebar.
+
+## Dashboard Analytics
+
+The Dashboard provides an at-a-glance view of your blog's performance:
+
+### Key Metrics
+
+<CardGroup cols={3}>
+  <Card title="Total Views" icon="eye">
+    Cumulative page views across all your published posts
+  </Card>
+  <Card title="Total Shares" icon="share-nodes">
+    Number of times your posts have been shared
+  </Card>
+  <Card title="Published Posts" icon="newspaper">
+    Count of live, published posts on your blog
+  </Card>
+</CardGroup>
+
+### Analytics Graph
+
+The dashboard includes a 7-day trend graph showing:
+
+- **Views** (blue line) - Daily page views
+- **Published** (purple line) - Posts published each day
+
+The graph helps you:
+- Spot trends in traffic
+- Correlate publishing activity with views
+- Identify your best-performing days
+
+<Note>
+The graph shows data for the last 7 days. Historical data beyond 7 days is aggregated into total metrics.
+</Note>
+
+## Stats Page
+
+For more detailed analytics, visit the **Stats** page from your admin sidebar.
+
+### Traffic Tab
+
+The Traffic tab shows view-related metrics:
+
+- **Total Views** - All-time page views
+- **Published** - Number of published posts
+
+<Tip>
+Views are tracked per page load. If the same person visits a post multiple times, each visit counts as a view.
+</Tip>
+
+### Sharing Tab
+
+The Sharing tab tracks social engagement:
+
+- **Total Shares** - Number of times posts were shared
+
+Shares are counted when visitors use the share buttons on your blog.
+
+## Understanding Your Metrics
+
+### Views
+
+**What counts as a view:**
+- Each page load of a published post
+- Multiple views from the same visitor
+- Views from any source (direct, search, social, etc.)
+
+**What doesn't count:**
+- Previews in the editor
+- Admin panel visits
+- Unpublished draft views
+
+### Shares
+
+**What counts as a share:**
+- Clicks on social share buttons
+- Shares via Twitter, Facebook, LinkedIn, etc.
+
+**How shares are tracked:**
+- Share buttons on your blog increment the counter
+- Each share button click is counted
+- Shares are attributed to the specific post
+
+### Published Posts
+
+**What counts:**
+- Posts with `published: true` status
+- Live posts accessible on your blog
+
+**What doesn't count:**
+- Drafts
+- Deleted posts
+
+## Analytics Best Practices
+
+<AccordionGroup>
+  <Accordion title="Check analytics regularly">
+    Review your dashboard weekly to:
+    - Track growth trends
+    - Identify popular content
+    - Understand publishing patterns
+  </Accordion>
+
+  <Accordion title="Correlate views with publishing">
+    Use the graph to see:
+    - Which publishing schedule works best
+    - How new posts drive traffic
+    - When your audience is most active
+  </Accordion>
+
+  <Accordion title="Monitor shares for engagement">
+    Share count indicates:
+    - Content resonance
+    - Social media appeal
+    - Viral potential
+    
+    High shares relative to views suggests compelling content.
+  </Accordion>
+
+  <Accordion title="Track growth over time">
+    Compare metrics week-over-week:
+    - Are views trending up?
+    - Is publishing frequency consistent?
+    - Are shares increasing?
+  </Accordion>
+</AccordionGroup>
+
+## Reading the Analytics Graph
+
+### Graph Elements
+
+The analytics graph uses:
+
+- **X-axis**: Date (last 7 days)
+- **Y-axis**: Count (views, published posts)
+- **Blue area**: Views per day
+- **Purple area**: Posts published per day
+
+### Interpreting Patterns
+
+<AccordionGroup>
+  <Accordion title="Spike in views after publishing">
+    Normal pattern. New posts drive traffic:
+    
+    - Initial spike when you publish
+    - Gradual decline over following days
+    - SEO traffic may build over time
+  </Accordion>
+
+  <Accordion title="Consistent daily views">
+    Indicates:
+    
+    - Steady audience
+    - Good SEO performance
+    - Evergreen content
+  </Accordion>
+
+  <Accordion title="Declining views">
+    May suggest:
+    
+    - Need for new content
+    - Seasonal trends
+    - Changes in audience interest
+    
+    **Action**: Publish new posts to drive traffic.
+  </Accordion>
+
+  <Accordion title="Views without new posts">
+    Great sign! This means:
+    
+    - Organic search traffic
+    - Social referrals
+    - Returning visitors
+  </Accordion>
+</AccordionGroup>
+
+## Privacy and Data Collection
+
+Dyeink analytics are designed with privacy in mind:
+
+<CardGroup cols={2}>
+  <Card title="No Personal Data" icon="shield">
+    We don't collect names, emails, or IP addresses
+  </Card>
+  <Card title="No Cookies" icon="cookie-bite">
+    Analytics work without tracking cookies
+  </Card>
+  <Card title="Aggregate Only" icon="chart-simple">
+    Only totals and counts are stored, no individual sessions
+  </Card>
+  <Card title="GDPR Compliant" icon="scale-balanced">
+    Privacy-first approach meets data protection requirements
+  </Card>
+</CardGroup>
+
+## Comparing Metrics
+
+### Views per Post
+
+To calculate average views per post:
+
+```
+Average = Total Views / Published Posts
+```
+
+Example:
+- 1,000 total views
+- 10 published posts
+- Average: 100 views per post
+
+<Tip>
+A healthy blog often has a few high-performing posts that drive most traffic, with others receiving less. This is normal!
+</Tip>
+
+### Share Rate
+
+To calculate share rate:
+
+```
+Share Rate = (Total Shares / Total Views) × 100%
+```
+
+Example:
+- 1,000 views
+- 50 shares
+- Share rate: 5%
+
+<Info>
+A share rate above 2-3% is considered excellent. Most content has a share rate under 1%.
+</Info>
+
+## Common Analytics Questions
+
+<AccordionGroup>
+  <Accordion title="Why are my views lower than expected?">
+    Possible reasons:
+    
+    - New blog (SEO takes time)
+    - Not sharing on social media
+    - Infrequent publishing
+    - Niche topic with small audience
+    
+    **Tips to increase views:**
+    - Publish consistently (weekly or bi-weekly)
+    - Share posts on social media
+    - Optimize titles for search
+    - Write about topics people search for
+  </Accordion>
+
+  <Accordion title="Are bots counted in views?">
+    Legitimate crawlers (Google, Bing) are filtered out. Only real page loads from browsers count as views.
+  </Accordion>
+
+  <Accordion title="Can I export analytics data?">
+    Currently, analytics are view-only in the dashboard. Export functionality may be added in future updates.
+  </Accordion>
+
+  <Accordion title="How far back does historical data go?">
+    - **Graph**: Last 7 days
+    - **Totals**: All-time since your blog was created
+    
+    Historical data is preserved even as the 7-day graph window moves forward.
+  </Accordion>
+
+  <Accordion title="Why did my views drop suddenly?">
+    Common causes:
+    
+    - Haven't published recently
+    - Seasonal interest (holidays, events)
+    - Social media post no longer trending
+    - Search ranking changes
+    
+    **Solution**: Publish new, relevant content.
+  </Accordion>
+</AccordionGroup>
+
+## Tracking External Analytics
+
+While Dyeink provides built-in analytics, you can also use external tools:
+
+### Google Analytics
+
+To add Google Analytics:
+
+1. Create a Google Analytics account
+2. Get your tracking ID (e.g., `G-XXXXXXXXXX`)
+3. Add it to your blog's custom code section (if available)
+
+<Note>
+External analytics integration may vary. Check with Dyeink support for current implementation options.
+</Note>
+
+### Other Tools
+
+- **Plausible** - Privacy-focused alternative to GA
+- **Fathom** - Simple, GDPR-compliant analytics
+- **Cloudflare Analytics** - If using Cloudflare for DNS
+
+These require adding tracking scripts to your blog.
+
+## Improving Your Metrics
+
+### Growing Views
+
+<Steps>
+  <Step title="Publish consistently">
+    Aim for at least one post per week to maintain momentum
+  </Step>
+  <Step title="Optimize for SEO">
+    Use descriptive titles, add excerpts, and write in-depth content
+  </Step>
+  <Step title="Share on social media">
+    Post links to Twitter, LinkedIn, Facebook when you publish
+  </Step>
+  <Step title="Engage with communities">
+    Share posts in relevant forums, subreddits (where appropriate)
+  </Step>
+</Steps>
+
+### Increasing Shares
+
+<Steps>
+  <Step title="Write shareable content">
+    Focus on useful, actionable, or entertaining posts
+  </Step>
+  <Step title="Add share buttons">
+    Ensure your blog has visible share buttons (built-in to Dyeink)
+  </Step>
+  <Step title="Ask for shares">
+    Include a call-to-action encouraging readers to share
+  </Step>
+  <Step title="Create visual content">
+    Posts with images or graphics get shared more
+  </Step>
+</Steps>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Create Posts" icon="pen-to-square" href="/features/posts">
+    Write content to drive analytics
+  </Card>
+  <Card title="Subscribers" icon="envelope" href="/features/subscribers">
+    Build an audience beyond page views
+  </Card>
+  <Card title="Custom Domains" icon="globe" href="/features/custom-domains">
+    Professional domains can improve click-through rates
+  </Card>
+</CardGroup>

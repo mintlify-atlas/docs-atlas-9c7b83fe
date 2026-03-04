@@ -1,0 +1,306 @@
+---
+title: "Custom Domains"
+description: "Connect your own domain or subdomain to your Dyeink blog with SSL encryption"
+---
+
+## Overview
+
+Give your blog a professional touch by connecting your own custom domain. Instead of using a Dyeink subdomain, your blog can be accessible at `blog.yourname.com` or any domain you own.
+
+<Info>
+All custom domains are automatically secured with SSL/TLS certificates, ensuring your blog is served over HTTPS.
+</Info>
+
+## Prerequisites
+
+Before setting up a custom domain, you'll need:
+
+- **A registered domain** - You must own a domain (e.g., from Namecheap, GoDaddy, Cloudflare, etc.)
+- **DNS access** - Ability to modify DNS records for your domain
+- **A subdomain** (recommended) - e.g., `blog.yourname.com` rather than the root domain
+
+<Note>
+We recommend using a subdomain like `blog.yourname.com` rather than your root domain (`yourname.com`) for easier DNS management.
+</Note>
+
+## Setting Up Your Custom Domain
+
+### Step 1: Add Your Domain
+
+<Steps>
+  <Step title="Navigate to Settings">
+    Go to **Settings** in your admin panel
+  </Step>
+  <Step title="Open Publication tab">
+    Click the **Publication** tab
+  </Step>
+  <Step title="Enter your domain">
+    In the Custom Domain field, enter your domain (e.g., `blog.yourname.com`)
+  </Step>
+  <Step title="Save settings">
+    Click **Save** to register your domain
+  </Step>
+</Steps>
+
+After saving, you'll see DNS configuration instructions.
+
+### Step 2: Configure DNS
+
+You'll need to add a CNAME record to your domain's DNS settings:
+
+<CodeGroup>
+```text DNS Record
+Type: CNAME
+Name: blog (or your subdomain)
+Value: cname.vercel-dns.com
+```
+</CodeGroup>
+
+<AccordionGroup>
+  <Accordion title="How to add DNS records">
+    The exact steps vary by provider, but generally:
+    
+    1. Log in to your domain registrar (Namecheap, GoDaddy, etc.)
+    2. Find the DNS settings or DNS management page
+    3. Add a new CNAME record
+    4. Set the name/host to your subdomain (e.g., `blog`)
+    5. Set the value/target to `cname.vercel-dns.com`
+    6. Save the record
+  </Accordion>
+
+  <Accordion title="Common DNS Providers">
+    **Namecheap**
+    - Go to Domain List > Manage > Advanced DNS
+    - Add a CNAME record
+    
+    **GoDaddy**
+    - Go to My Products > DNS > Add Record
+    - Select CNAME
+    
+    **Cloudflare**
+    - Go to DNS > Add Record
+    - Select CNAME
+    - **Important**: Turn OFF the proxy (grey cloud)
+  </Accordion>
+</AccordionGroup>
+
+<Warning title="Cloudflare Users">
+If you use Cloudflare, make sure to:
+- Turn OFF the proxy (click the cloud icon until it's grey)
+- OR set SSL mode to "Full (Strict)" in SSL/TLS settings
+
+Otherwise, verification may fail.
+</Warning>
+
+### Step 3: Verify Your Domain
+
+After adding the DNS record:
+
+1. Wait 5-10 minutes for DNS propagation
+2. Return to the Publication settings page
+3. Click **Verify Connection**
+
+<Info>
+DNS changes can take anywhere from 5 minutes to 48 hours to propagate, though it's usually much faster.
+</Info>
+
+### Step 4: SSL Certificate Issuance
+
+Once verification succeeds:
+
+1. You'll see a "Domain Verified!" message
+2. An SSL certificate will be automatically generated
+3. This process takes **5-20 minutes**
+4. Your blog will be accessible via HTTPS at your custom domain
+
+<Note>
+You don't need to do anything during SSL issuance. The process is fully automated.
+</Note>
+
+## Domain Status
+
+Your domain can be in one of these states:
+
+<AccordionGroup>
+  <Accordion title="Pending" icon="clock">
+    You've added the domain but haven't configured DNS yet, or DNS records haven't propagated.
+    
+    **Action**: Add the CNAME record and wait for propagation.
+  </Accordion>
+
+  <Accordion title="Verified" icon="check">
+    DNS is configured correctly and verification succeeded. SSL certificate is being generated.
+    
+    **Action**: Wait 5-20 minutes for SSL issuance.
+  </Accordion>
+
+  <Accordion title="Active" icon="check-circle">
+    Your domain is fully active with SSL. Your blog is accessible at your custom domain.
+    
+    **Action**: None - everything is working!
+  </Accordion>
+
+  <Accordion title="Failed" icon="xmark">
+    Verification failed, usually due to incorrect DNS configuration.
+    
+    **Action**: Double-check your DNS records and try verifying again.
+  </Accordion>
+</AccordionGroup>
+
+## DNS Configuration Examples
+
+Here are the exact DNS records you need for common scenarios:
+
+### Using a Subdomain (Recommended)
+
+For `blog.yourname.com`:
+
+| Type | Name | Value | TTL |
+|------|------|-------|-----|
+| CNAME | blog | cname.vercel-dns.com | Auto |
+
+### Using www
+
+For `www.yourname.com`:
+
+| Type | Name | Value | TTL |
+|------|------|-------|-----|
+| CNAME | www | cname.vercel-dns.com | Auto |
+
+### Multiple Subdomains
+
+You can only connect one domain per blog, but you could use:
+- `blog.yourname.com` for your main blog
+- `writing.yourname.com` for a separate Dyeink blog (requires another account)
+
+## Managing Your Domain
+
+### Viewing Domain Status
+
+To check your domain status:
+
+1. Go to **Settings** > **Publication**
+2. View the domain card
+3. Check the status indicator
+
+### Removing a Custom Domain
+
+To disconnect your custom domain:
+
+1. Go to **Settings** > **Publication**
+2. Click **Disconnect** or **Remove**
+3. Confirm the action
+
+<Warning>
+Removing your custom domain will make your blog accessible only via your Dyeink subdomain (e.g., `yourname.dyeink.com`).
+</Warning>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Verification keeps failing">
+    **Common causes:**
+    - DNS records not yet propagated (wait longer)
+    - Incorrect CNAME value (must be exactly `cname.vercel-dns.com`)
+    - Cloudflare proxy enabled (turn off or use Full Strict SSL)
+    - Existing DNS records conflicting (remove old records)
+    
+    **Check your DNS**: Use [DNS Checker](https://dnschecker.org) to verify your CNAME is propagated globally.
+  </Accordion>
+
+  <Accordion title="SSL certificate isn't issued">
+    SSL issuance can take up to 20 minutes after verification. If it's been longer:
+    
+    - Try disconnecting and reconnecting the domain
+    - Ensure no CAA records are blocking certificate issuance
+    - Contact support if the issue persists
+  </Accordion>
+
+  <Accordion title="Getting SSL warnings in browser">
+    If you see SSL/TLS warnings:
+    
+    - Wait for SSL certificate to finish issuing (can take 20 minutes)
+    - Check that you're accessing via HTTPS not HTTP
+    - Clear your browser cache
+    - Try in an incognito/private window
+  </Accordion>
+
+  <Accordion title="Domain shows as in use">
+    If you see "Domain already in use":
+    
+    - The domain is connected to another Dyeink blog
+    - Remove it from the other blog first
+    - Or use a different subdomain
+  </Accordion>
+
+  <Accordion title="Cloudflare specific issues">
+    **Cloudflare users must**:
+    
+    Option 1 (Recommended):
+    - Turn OFF the proxy (grey cloud) for the CNAME record
+    
+    Option 2:
+    - Keep proxy ON (orange cloud)
+    - Set SSL/TLS mode to "Full (Strict)"
+    - Go to SSL/TLS > Overview > Full (Strict)
+  </Accordion>
+</AccordionGroup>
+
+## Advanced Topics
+
+### DNS Propagation Time
+
+DNS propagation refers to how long it takes for DNS changes to spread across the internet:
+
+- **Minimum**: 5-10 minutes
+- **Typical**: 30 minutes to 2 hours
+- **Maximum**: Up to 48 hours (rare)
+
+<Tip>
+Lower your TTL (Time To Live) value to 300 seconds before making DNS changes to speed up propagation.
+</Tip>
+
+### SSL/TLS Certificates
+
+Dyeink automatically provisions SSL certificates from Let's Encrypt:
+
+- **Issued**: Automatically after domain verification
+- **Renewed**: Automatically before expiration
+- **Type**: Let's Encrypt TLS certificate
+- **Coverage**: Your custom domain only
+
+### Using Apex/Root Domains
+
+While possible, using apex domains (`yourname.com` without a subdomain) is more complex:
+
+- Some DNS providers don't support CNAME on root domains
+- You may need to use ALIAS or ANAME records (provider-dependent)
+- We recommend using a subdomain like `blog.yourname.com` instead
+
+## Best Practices
+
+<CardGroup cols={2}>
+  <Card title="Use Subdomains" icon="sitemap">
+    Use `blog.yourname.com` instead of root domains for easier management
+  </Card>
+  <Card title="Lower TTL First" icon="clock">
+    Set DNS TTL to 300 seconds before making changes for faster propagation
+  </Card>
+  <Card title="Test After Changes" icon="flask">
+    Wait 10-15 minutes after DNS changes before verifying
+  </Card>
+  <Card title="Keep DNS Simple" icon="list-check">
+    Remove conflicting DNS records before adding the CNAME
+  </Card>
+</CardGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Analytics" icon="chart-line" href="/features/analytics">
+    Track traffic to your custom domain
+  </Card>
+  <Card title="Posts" icon="pen" href="/features/posts">
+    Start publishing on your custom domain
+  </Card>
+</CardGroup>

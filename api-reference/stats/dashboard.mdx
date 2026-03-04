@@ -1,0 +1,117 @@
+---
+title: 'Get Dashboard Stats'
+api: 'GET /api/stats'
+description: 'Retrieve analytics statistics for the authenticated user including total views, shares, subscribers, and a 7-day graph of activity'
+---
+
+## Authentication
+
+This endpoint requires authentication. Include a valid session cookie or authentication token.
+
+## Response
+
+Returns comprehensive dashboard statistics for the authenticated user's blog.
+
+<ResponseField name="totalViews" type="number" required>
+  Total number of views across all posts
+</ResponseField>
+
+<ResponseField name="totalShares" type="number" required>
+  Total number of shares across all posts
+</ResponseField>
+
+<ResponseField name="totalSubscribers" type="number" required>
+  Total number of active subscribers to the blog
+</ResponseField>
+
+<ResponseField name="graphData" type="array" required>
+  Array of daily statistics for the last 7 days
+  
+  <ResponseField name="date" type="string" required>
+    Date in ISO format (YYYY-MM-DD)
+  </ResponseField>
+  
+  <ResponseField name="views" type="number" required>
+    Number of views on this date
+  </ResponseField>
+  
+  <ResponseField name="shares" type="number" required>
+    Number of shares on this date
+  </ResponseField>
+</ResponseField>
+
+## Example Request
+
+```bash cURL
+curl -X GET https://api.dyeink.com/api/stats \
+  -H "Cookie: session=your-session-token"
+```
+
+## Example Response
+
+```json
+{
+  "totalViews": 1523,
+  "totalShares": 87,
+  "totalSubscribers": 42,
+  "graphData": [
+    {
+      "date": "2026-02-26",
+      "views": 203,
+      "shares": 12
+    },
+    {
+      "date": "2026-02-27",
+      "views": 187,
+      "shares": 9
+    },
+    {
+      "date": "2026-02-28",
+      "views": 245,
+      "shares": 15
+    },
+    {
+      "date": "2026-03-01",
+      "views": 198,
+      "shares": 11
+    },
+    {
+      "date": "2026-03-02",
+      "views": 221,
+      "shares": 13
+    },
+    {
+      "date": "2026-03-03",
+      "views": 234,
+      "shares": 14
+    },
+    {
+      "date": "2026-03-04",
+      "views": 235,
+      "shares": 13
+    }
+  ]
+}
+```
+
+## Error Responses
+
+<ResponseField name="401 Unauthorized">
+  User is not authenticated
+  
+  ```json
+  {
+    "error": "Not authenticated"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="500 Internal Server Error">
+  Failed to retrieve statistics
+  
+  ```json
+  {
+    "error": "Failed to get stats"
+  }
+  ```
+</ResponseField>

@@ -1,0 +1,484 @@
+---
+title: 'Cloudflare R2 Storage'
+description: 'Configure Cloudflare R2 for media and file storage in Dyeink'
+keywords: ['cloudflare', 'r2', 'storage', 's3', 'cdn', 'object storage']
+icon: 'cloud'
+---
+
+Dyeink uses Cloudflare R2 for storing images, media files, and other user-uploaded content. R2 is S3-compatible and includes free egress, making it cost-effective for serving blog assets.
+
+## Prerequisites
+
+- A Cloudflare account (sign up at [cloudflare.com](https://cloudflare.com))
+- Access to Cloudflare dashboard with billing configured
+- R2 subscription enabled (includes generous free tier)
+
+## Enable R2 in Cloudflare
+
+<Steps>
+  <Step title="Subscribe to R2">
+    1. Log in to your [Cloudflare dashboard](https://dash.cloudflare.com)
+    2. Navigate to **R2** from the sidebar
+    3. Click **Purchase R2 Plan** if not already enabled
+    4. Review pricing and click **Proceed**
+
+    <Info>
+      R2 includes 10 GB storage and 1 million Class A operations free per month. Perfect for getting started.
+    </Info>
+  </Step>
+
+  <Step title="Note your Account ID">
+    Your Account ID is displayed in the R2 overview page and in your URL:
+    ```
+    https://dash.cloudflare.com/<ACCOUNT_ID>/r2
+    ```
+
+    Copy and save this Account ID for your environment configuration.
+  </Step>
+</Steps>
+
+## Create R2 Bucket
+
+<Steps>
+  <Step title="Create a new bucket">
+    1. In the R2 dashboard, click **Create bucket**
+    2. Choose a unique bucket name:
+       - Development: `dyeink-dev-uploads`
+       - Production: `dyeink-uploads` or `dyeink-images`
+    3. Select a location hint (choose closest to your users)
+    4. Click **Create bucket**
+
+    <Note>
+      Bucket names must be globally unique across all Cloudflare R2 buckets and follow DNS naming conventions.
+    </Note>
+  </Step>
+
+  <Step title="Configure bucket settings">
+    1. Click on your newly created bucket
+    2. Review the **Settings** tab:
+       - Storage class: Standard (default)
+       - Object lifecycle rules: Optional, configure if needed
+  </Step>
+</Steps>
+
+## Configure Public Access
+
+<Steps>
+  <Step title="Enable public access (optional)">
+    For serving public images and assets:
+
+    1. In your bucket, navigate to **Settings** > **Public access**
+    2. Click **Allow Access**
+    3. You'll receive a public bucket URL:
+    ```
+    https://pub-<random-id>.r2.dev
+    ```
+
+    <Warning>
+      Public buckets allow anyone to read objects. Only enable for publicly accessible content like blog images.
+    </Warning>
+  </Step>
+
+  <Step title="Custom domain (recommended)">
+    For a branded URL like `cdn.yourblog.com`:
+
+    1. In bucket settings, go to **Settings** > **Custom Domains**
+    2. Click **Connect Domain**
+    3. Enter your custom domain (e.g., `cdn.yourblog.com`)
+    4. Follow the DNS configuration instructions
+    5. Add the provided CNAME record to your domain's DNS:
+    ```
+    Type: CNAME
+    Name: cdn
+    Content: <bucket-id>.r2.cloudflarestorage.com
+    ```
+    6. Click **Continue** and wait for DNS propagation
+
+    <Tip>
+      Custom domains provide better branding and allow you to change storage providers without breaking image URLs.
+    </Tip>
+  </Step>
+</Steps>
+
+## Generate API Credentials
+
+<Steps>
+  <Step title="Create R2 API token">
+    1. Navigate to **R2** > **Overview**
+    2. Click **Manage R2 API Tokens** on the right sidebar
+    3. Click **Create API token**
+    4. Configure the token:
+       - **Token name**: `Dyeink Production` (or appropriate name)
+       - **Permissions**: 
+         - Select **Object Read & Write**
+       - **TTL**: Leave as "Forever" or set expiration
+       - **Bucket scope**: Select specific buckets or all buckets
+    5. Click **Create API Token**
+  </Step>
+
+  <Step title="Save credentials">
+    You'll see three important values:
+
+    ```bash
+    Access Key ID: <20-character key>
+    Secret Access Key: <40-character secret>
+    Endpoint: https://<account-id>.r2.cloudflarestorage.com
+    ```
+
+    <Warning>
+      The Secret Access Key is only shown once. Save it immediately in a secure location.
+    </Warning>
+
+    Copy these values for your environment configuration.
+  </Step>
+</Steps>
+
+## Environment Configuration
+
+### Backend (backend/.env)
+
+```bash
+# Cloudflare R2 Storage
+R2_ACCOUNT_ID=your-cloudflare-account-id
+R2_ACCESS_KEY_ID=your-r2-access-key-id
+R2_SECRET_ACCESS_KEY=your-r2-secret-access-key
+R2_BUCKET_NAME=dyeink-images
+R2_PUBLIC_URL=https://your-r2-bucket.r2.dev
+```
+
+### Root (.env)
+
+```bash
+# Cloudflare R2 Storage
+R2_ACCOUNT_ID=your-cloudflare-account-id
+R2_ACCESS_KEY_ID=your-r2-access-key-id
+R2_SECRET_ACCESS_KEY=your-r2-secret-access-key
+R2_BUCKET_NAME=dyeink-uploads
+R2_PUBLIC_URL=https://pub-xxxx.r2.dev
+```
+
+<Warning>
+  Never commit R2 credentials to version control. Use environment variables or secrets management.
+</Warning>
+
+## S3-Compatible Client Setup
+
+R2 is S3-compatible, so you can use standard S3 client libraries.
+
+<Tabs>
+  <Tab title="AWS SDK v3 (Node.js)">
+    ```javascript
+    import { S3Client, PutObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
+
+    const s3Client = new S3Client({
+      region: 'auto',
+      endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+      credentials: {
+        accessKeyId: process.env.R2_ACCESS_KEY_ID,
+        secretAccessKey: process.env.R2_SECRET_ACCESS_KEY,
+      },
+    });
+
+    // Upload a file
+    async function uploadFile(key, body, contentType) {
+      const command = new PutObjectCommand({
+        Bucket: process.env.R2_BUCKET_NAME,
+        Key: key,
+        Body: body,
+        ContentType: contentType,
+      });
+
+      await s3Client.send(command);
+      return `${process.env.R2_PUBLIC_URL}/${key}`;
+    }
+    ```
+  </Tab>
+
+  <Tab title="AWS SDK v2 (Node.js)">
+    ```javascript
+    const AWS = require('aws-sdk');
+
+    const s3 = new AWS.S3({
+      endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+      accessKeyId: process.env.R2_ACCESS_KEY_ID,
+      secretAccessKey: process.env.R2_SECRET_ACCESS_KEY,
+      signatureVersion: 'v4',
+    });
+
+    // Upload a file
+    function uploadFile(key, body, contentType) {
+      return s3.upload({
+        Bucket: process.env.R2_BUCKET_NAME,
+        Key: key,
+        Body: body,
+        ContentType: contentType,
+      }).promise();
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Configure CORS
+
+If your frontend needs direct access to R2, configure CORS settings.
+
+<Steps>
+  <Step title="Set CORS policy">
+    1. Navigate to your bucket in the R2 dashboard
+    2. Go to **Settings** > **CORS policy**
+    3. Add a CORS rule:
+
+    ```json
+    [
+      {
+        "AllowedOrigins": [
+          "http://localhost:5173",
+          "https://yourdomain.com"
+        ],
+        "AllowedMethods": [
+          "GET",
+          "PUT",
+          "POST",
+          "DELETE"
+        ],
+        "AllowedHeaders": [
+          "*"
+        ],
+        "ExposeHeaders": [
+          "ETag"
+        ],
+        "MaxAgeSeconds": 3600
+      }
+    ]
+    ```
+
+    4. Click **Save**
+  </Step>
+
+  <Step title="Test CORS">
+    Make a request from your frontend to verify CORS is working:
+
+    ```javascript
+    fetch('https://your-bucket.r2.dev/test.jpg', {
+      method: 'GET',
+    })
+      .then(response => console.log('CORS working!', response))
+      .catch(error => console.error('CORS error:', error));
+    ```
+  </Step>
+</Steps>
+
+## CDN and Caching
+
+R2 integrates seamlessly with Cloudflare's CDN for optimal performance.
+
+<Steps>
+  <Step title="Enable Cloudflare CDN">
+    If using a custom domain:
+    1. Ensure your domain is proxied through Cloudflare (orange cloud icon)
+    2. Cloudflare will automatically cache static assets
+    3. Configure cache rules in **Caching** > **Configuration**
+  </Step>
+
+  <Step title="Set cache headers">
+    Configure appropriate cache headers when uploading:
+
+    ```javascript
+    const command = new PutObjectCommand({
+      Bucket: process.env.R2_BUCKET_NAME,
+      Key: key,
+      Body: body,
+      ContentType: contentType,
+      CacheControl: 'public, max-age=31536000, immutable', // 1 year
+    });
+    ```
+
+    <Tip>
+      Use versioned filenames (e.g., `image-v2.jpg`) with long cache times for better performance.
+    </Tip>
+  </Step>
+
+  <Step title="Purge cache when needed">
+    Use Cloudflare's API or dashboard to purge cached files:
+    1. Navigate to **Caching** > **Configuration**
+    2. Click **Purge Everything** or **Custom Purge**
+    3. Enter specific URLs to purge
+  </Step>
+</Steps>
+
+## Verification
+
+<Steps>
+  <Step title="Test upload">
+    Create a test script to upload a file:
+
+    ```javascript test-r2.js
+    import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
+
+    const s3Client = new S3Client({
+      region: 'auto',
+      endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+      credentials: {
+        accessKeyId: process.env.R2_ACCESS_KEY_ID,
+        secretAccessKey: process.env.R2_SECRET_ACCESS_KEY,
+      },
+    });
+
+    async function testUpload() {
+      try {
+        const command = new PutObjectCommand({
+          Bucket: process.env.R2_BUCKET_NAME,
+          Key: 'test.txt',
+          Body: 'Hello, R2!',
+          ContentType: 'text/plain',
+        });
+
+        await s3Client.send(command);
+        console.log('✓ Upload successful!');
+        console.log(`URL: ${process.env.R2_PUBLIC_URL}/test.txt`);
+      } catch (error) {
+        console.error('✗ Upload failed:', error.message);
+      }
+    }
+
+    testUpload();
+    ```
+
+    Run it:
+    ```bash
+    node test-r2.js
+    ```
+  </Step>
+
+  <Step title="Verify in dashboard">
+    1. Navigate to your bucket in R2 dashboard
+    2. You should see `test.txt` in the object list
+    3. Click on it to view details and download
+  </Step>
+
+  <Step title="Test public access">
+    Visit the public URL in your browser:
+    ```
+    https://your-bucket.r2.dev/test.txt
+    ```
+
+    You should see "Hello, R2!" displayed.
+  </Step>
+</Steps>
+
+## Best Practices
+
+<Tip>
+  - Use unique, versioned filenames to avoid cache issues
+  - Implement image optimization before uploading (resize, compress)
+  - Store original files separately from optimized versions
+  - Use appropriate content types for all uploads
+  - Implement file size limits to prevent abuse
+  - Generate thumbnails and multiple sizes for responsive images
+  - Use signed URLs for private content
+</Tip>
+
+### Example: Image Upload with Optimization
+
+```javascript
+import sharp from 'sharp';
+import { nanoid } from 'nanoid';
+
+async function uploadImage(file) {
+  // Generate unique filename
+  const filename = `${nanoid()}.webp`;
+
+  // Optimize image
+  const optimized = await sharp(file.buffer)
+    .resize(1200, 1200, { fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 80 })
+    .toBuffer();
+
+  // Upload to R2
+  const command = new PutObjectCommand({
+    Bucket: process.env.R2_BUCKET_NAME,
+    Key: `images/${filename}`,
+    Body: optimized,
+    ContentType: 'image/webp',
+    CacheControl: 'public, max-age=31536000, immutable',
+  });
+
+  await s3Client.send(command);
+
+  return `${process.env.R2_PUBLIC_URL}/images/${filename}`;
+}
+```
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="403 Forbidden errors">
+    - Verify R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY are correct
+    - Check that the API token has appropriate permissions
+    - Ensure the bucket name matches exactly
+    - Verify the token hasn't expired
+  </Accordion>
+
+  <Accordion title="CORS errors">
+    - Verify CORS policy is configured in bucket settings
+    - Check that AllowedOrigins matches your frontend domain exactly
+    - Ensure AllowedMethods includes the HTTP method you're using
+    - Clear browser cache and try again
+  </Accordion>
+
+  <Accordion title="Public URL returns 404">
+    - Verify public access is enabled for the bucket
+    - Check that the object key (filename) is correct
+    - Ensure the file was uploaded successfully (check R2 dashboard)
+    - Wait a few minutes for DNS propagation if using custom domain
+  </Accordion>
+
+  <Accordion title="Slow upload/download speeds">
+    - Check your network connection
+    - Verify you're using the correct region endpoint
+    - Consider using Cloudflare's CDN with a custom domain
+    - Implement multipart uploads for large files
+  </Accordion>
+</AccordionGroup>
+
+## Cost Optimization
+
+<Info>
+  R2 pricing (as of 2026):
+  - Storage: $0.015/GB/month (first 10 GB free)
+  - Class A operations (writes): $4.50/million (first 1M free)
+  - Class B operations (reads): $0.36/million (first 10M free)
+  - Egress: FREE (no bandwidth charges)
+</Info>
+
+<Tip>
+  - Delete unused files and old versions regularly
+  - Implement lifecycle policies to automatically delete temporary files
+  - Use image optimization to reduce storage costs
+  - Monitor usage in Cloudflare Analytics
+  - Consider implementing a file retention policy
+</Tip>
+
+## Security Best Practices
+
+<Warning>
+  - Never expose R2 credentials in frontend code
+  - Use signed URLs for private content instead of public buckets
+  - Rotate API tokens regularly
+  - Implement file type validation before upload
+  - Scan uploaded files for malware
+  - Set up rate limiting for upload endpoints
+  - Use separate buckets for development and production
+  - Monitor access logs for suspicious activity
+</Warning>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Deployment" icon="rocket" href="/configuration/deployment">
+    Deploy your Dyeink platform to production
+  </Card>
+  <Card title="Auth0 Setup" icon="lock" href="/configuration/auth0">
+    Configure authentication and authorization
+  </Card>
+</Columns>

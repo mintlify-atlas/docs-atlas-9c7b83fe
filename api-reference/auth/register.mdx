@@ -1,0 +1,130 @@
+---
+title: "Register User"
+description: "Register or sync a user from Auth0 authentication"
+---
+
+## POST /api/auth/register
+
+Registers a new user or updates an existing user's information after Auth0 authentication. This endpoint creates a user record in the database and sets up default site settings for new users.
+
+### Authentication
+
+Requires Auth0 JWT token in the Authorization header.
+
+```bash
+Authorization: Bearer <auth0_jwt_token>
+```
+
+### Request Body
+
+<ParamField body="auth0Id" type="string" required>
+  The Auth0 user identifier (e.g., "auth0|123456789")
+</ParamField>
+
+<ParamField body="email" type="string" required>
+  User's email address
+</ParamField>
+
+<ParamField body="name" type="string">
+  User's display name (optional)
+</ParamField>
+
+<ParamField body="picture" type="string">
+  URL to user's profile picture (optional)
+</ParamField>
+
+### Response
+
+<ResponseField name="id" type="string">
+  The user's unique identifier
+</ResponseField>
+
+<ResponseField name="email" type="string">
+  User's email address
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  User's display name
+</ResponseField>
+
+<ResponseField name="picture" type="string">
+  URL to user's profile picture
+</ResponseField>
+
+<ResponseField name="isAdmin" type="boolean">
+  Whether the user has admin privileges
+</ResponseField>
+
+<ResponseField name="createdAt" type="string">
+  ISO 8601 timestamp of when the user was created
+</ResponseField>
+
+<ResponseField name="updatedAt" type="string">
+  ISO 8601 timestamp of when the user was last updated
+</ResponseField>
+
+### Example Request
+
+```bash cURL
+curl -X POST https://api.dyeink.com/api/auth/register \
+  -H "Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "auth0Id": "auth0|123456789",
+    "email": "user@example.com",
+    "name": "John Doe",
+    "picture": "https://example.com/avatar.jpg"
+  }'
+```
+
+### Example Response
+
+```json
+{
+  "id": "auth0_123456789",
+  "email": "user@example.com",
+  "name": "John Doe",
+  "picture": "https://example.com/avatar.jpg",
+  "isAdmin": false,
+  "createdAt": "2026-03-04T10:30:00.000Z",
+  "updatedAt": "2026-03-04T10:30:00.000Z"
+}
+```
+
+### Error Responses
+
+<ResponseField name="401 Unauthorized" type="object">
+  Authentication token is missing or invalid
+  
+  ```json
+  {
+    "error": "Unauthorized"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="405 Method Not Allowed" type="object">
+  Request method is not POST
+  
+  ```json
+  {
+    "error": "Method not allowed"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="500 Internal Server Error" type="object">
+  Server encountered an error processing the request
+  
+  ```json
+  {
+    "error": "Failed to register user"
+  }
+  ```
+</ResponseField>
+
+### Behavior
+
+- **New Users**: Creates a new user record and generates default site settings with a unique subdomain (format: `blog-{userId_prefix}`)
+- **Existing Users**: Updates the user's email, name, and picture if provided
+- **Site Settings**: Automatically creates a default blog site with a generated subdomain for new users
