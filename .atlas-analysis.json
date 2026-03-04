@@ -1,0 +1,140 @@
+{
+  "projectType": "saas",
+  "projectName": "Dyeink",
+  "projectDescription": "A fast, minimalistic blogging platform with custom domains, analytics, and newsletter support.",
+  "theme": "willow",
+  "primaryColor": "#040404",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "migration"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/posts",
+              "features/custom-domains",
+              "features/analytics",
+              "features/subscribers"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/auth0",
+              "configuration/mongodb",
+              "configuration/storage",
+              "configuration/deployment"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Authentication",
+            "pages": [
+              "api-reference/auth/register",
+              "api-reference/auth/me",
+              "api-reference/auth/delete"
+            ]
+          },
+          {
+            "group": "Posts",
+            "pages": [
+              "api-reference/posts/create",
+              "api-reference/posts/list",
+              "api-reference/posts/get",
+              "api-reference/posts/update",
+              "api-reference/posts/delete",
+              "api-reference/posts/public"
+            ]
+          },
+          {
+            "group": "Settings",
+            "pages": [
+              "api-reference/settings/get",
+              "api-reference/settings/update",
+              "api-reference/settings/initialize"
+            ]
+          },
+          {
+            "group": "Domains",
+            "pages": [
+              "api-reference/domains/list",
+              "api-reference/domains/add",
+              "api-reference/domains/verify",
+              "api-reference/domains/connect"
+            ]
+          },
+          {
+            "group": "Analytics",
+            "pages": [
+              "api-reference/stats/dashboard",
+              "api-reference/stats/hit"
+            ]
+          },
+          {
+            "group": "Subscribers",
+            "pages": [
+              "api-reference/subscribers/list",
+              "api-reference/subscribers/subscribe",
+              "api-reference/subscribers/delete"
+            ]
+          },
+          {
+            "group": "Media",
+            "pages": [
+              "api-reference/upload"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Custom domains and subdomains",
+    "Rich text editor with markdown support",
+    "Analytics and view tracking",
+    "Newsletter subscriber management",
+    "Auth0 authentication",
+    "Cloudflare R2 image storage",
+    "MongoDB data storage"
+  ],
+  "publicApiSurface": [
+    "POST /api/auth/register",
+    "GET /api/auth/me",
+    "DELETE /api/auth/delete",
+    "POST /api/posts",
+    "GET /api/posts",
+    "GET /api/posts/:id",
+    "GET /api/posts/slug/:slug",
+    "PUT /api/posts/:id",
+    "DELETE /api/posts/:id",
+    "GET /api/posts/public",
+    "GET /api/settings",
+    "PUT /api/settings",
+    "POST /api/settings/initialize",
+    "GET /api/domains",
+    "POST /api/domains/add",
+    "POST /api/domains/verify",
+    "POST /api/domains/connect",
+    "GET /api/stats",
+    "POST /api/stats/hit",
+    "GET /api/subscribers",
+    "POST /api/subscribers/subscribe",
+    "DELETE /api/subscribers/:id",
+    "POST /api/upload"
+  ]
+}
